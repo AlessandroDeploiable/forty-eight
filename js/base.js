@@ -16,8 +16,11 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",
 
 // F1 footer che si scopre
 const foot=document.getElementById("foot"),spacer=document.getElementById("spacer");
-if(foot&&spacer){const fit=()=>{const tall=foot.offsetHeight>innerHeight;foot.classList.toggle("flow",tall);spacer.style.height=tall?"0px":foot.offsetHeight+"px";ScrollTrigger.refresh()};fit();addEventListener("resize",fit);
- if(!RM)gsap.fromTo("#foot .mk",{yPercent:35,scale:.92,transformOrigin:"50% 100%"},{yPercent:0,scale:1,ease:"none",scrollTrigger:{trigger:"#foot .mk",start:"top bottom",end:"bottom bottom",scrub:true}})}
+if(foot&&spacer){let fa=null;const fit=()=>{const tall=foot.offsetHeight>innerHeight;foot.classList.toggle("flow",tall);spacer.style.height=tall?"0px":foot.offsetHeight+"px";
+  if(tall&&!fa&&!RM)fa=gsap.fromTo("#foot .mk",{yPercent:35,scale:.92,transformOrigin:"50% 100%"},{yPercent:0,scale:1,ease:"none",scrollTrigger:{trigger:"#foot .mk",start:"top bottom",end:"bottom bottom",scrub:true}});
+  if(!tall&&fa){fa.scrollTrigger.kill();fa.kill();fa=null;gsap.set("#foot .mk",{clearProps:"transform"})}
+  ScrollTrigger.refresh()};fit();let rt;const later=()=>{clearTimeout(rt);rt=setTimeout(fit,150)};addEventListener("resize",later);
+ let lh=foot.offsetHeight;new ResizeObserver(()=>{if(foot.offsetHeight!==lh){lh=foot.offsetHeight;later()}}).observe(foot);if(document.fonts)document.fonts.ready.then(later)}
 
 // S7 fondo che cambia colore sezione per sezione
 const L={or:["#FF5A1F","#0D0E12","#F6F1E7"],pa:["#F6F1E7","#0D0E12","#FF5A1F"],bk:["#0D0E12","#F6F1E7","#FF5A1F"],az:["#39A8FF","#0D0E12","#F6F1E7"],nt:["#0D0E12","#F6F1E7","#39A8FF"]};
