@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestionali e app · Forty Eight</title>
+<meta name="description" content="Via il quaderno. Gestionali su misura e app per i tuoi clienti, per negozi, forni, saloni, ristoranti e studi. Pronti in 48 ore.">
+<meta name="theme-color" content="#0D0E12">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Forty Eight">
+<meta property="og:title" content="Gestionali e app · Forty Eight">
+<meta property="og:description" content="Via il quaderno. Gestionali su misura e app per i tuoi clienti, per negozi, forni, saloni, ristoranti e studi. Pronti in 48 ore.">
+<meta property="og:image" content="https://fortyeightstudio.it/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://fortyeightstudio.it/gestionali.html">
+<link rel="stylesheet" href="css/base.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230D0E12%27/%3E%3Ctext x=%2732%27 y=%2743%27 text-anchor=%27middle%27 font-family=%27Arial Black,Arial%27 font-weight=%27900%27 font-style=%27italic%27 font-size=%2730%27 fill=%27%23FF5A1F%27%3E48%3C/text%3E%3C/svg%3E">
+<script>try{if(sessionStorage.pt)document.documentElement.classList.add("pt-in")}catch(e){}</script>
+<style>
+/* HERO: cinque pezzi di caos diventano cinque righe di gestionale */
+.gh{padding:0}
+.gh .pin{min-height:100svh;padding:28px 0 60px;display:flex;flex-direction:column}
+.gh-g{flex:1;display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center;margin-top:30px}
+.gh h1{font-size:clamp(76px,10.4vw,172px)}
+.gh h1>span{display:block}
+.gh .lead{margin-top:34px}
+.gh .rd{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:34px}
+.gh .rd .mono{opacity:.6}
+.sw{position:relative;aspect-ratio:1/.9;container-type:inline-size}
+.cap{position:absolute;left:0;right:0;bottom:-44px;display:flex;justify-content:space-between;opacity:.65}
+.cap b{font-weight:500;color:var(--or)}
+.frm{position:absolute;inset:0;background:#16171c;border:1px solid rgba(246,241,231,.12);clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%);color:var(--pa)}
+.frm aside{position:absolute;left:0;top:0;bottom:0;width:10%;border-right:1px solid rgba(246,241,231,.1);display:flex;flex-direction:column;align-items:center;gap:3.4cqw;padding-top:3.6cqw}
+.frm aside .k{width:5.6cqw;color:var(--or);margin-bottom:1cqw}
+.frm aside i{width:3.2cqw;height:3.2cqw;border-radius:.9cqw;border:1.5px solid rgba(246,241,231,.3)}
+.frm aside i.on{background:var(--or);border-color:var(--or)}
+.frm .tp{position:absolute;left:14%;right:4%;top:5%;display:flex;justify-content:space-between;align-items:baseline}
+.frm .tp b{font-weight:800;font-stretch:112%;font-size:3.6cqw;letter-spacing:-.02em}
+.frm .tp span{font:500 1.8cqw "Plex Mono";opacity:.55}
+.frm .kp{position:absolute;left:14%;right:4%;top:13.5%;height:15%;display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw}
+.frm .kp div{border:1px solid rgba(246,241,231,.12);padding:1.6cqw 2cqw;display:flex;flex-direction:column;justify-content:space-between}
+.frm .kp b{font:900 5.4cqw/1 "Mona";font-stretch:125%;letter-spacing:-.04em}
+.frm .kp div:first-child b{color:var(--or)}
+.frm .kp small{font:500 1.7cqw "Plex Mono";opacity:.6}
+.fr{position:absolute;z-index:2}
+.fr .ms{position:absolute;inset:0;overflow:hidden;box-shadow:0 2.4cqw 4cqw rgba(0,0,0,.45)}
+.fr .rw{position:absolute;inset:0;display:grid;grid-template-columns:12% 1fr auto;gap:2cqw;align-items:center;border-top:1px solid rgba(246,241,231,.1);color:var(--pa);font-size:2.5cqw;font-weight:600;opacity:0;padding-right:.5cqw}
+.fr .rw .h{font:500 1.9cqw "Plex Mono";opacity:.6}
+.fr .rw small{display:block;font-weight:400;font-size:1.9cqw;opacity:.55}
+.fr .rw .chip{font-size:1.7cqw;padding:.8cqw 1.8cqw}
+.m-nb{background:linear-gradient(rgba(13,14,18,.08) 1px,transparent 1px) 0 0/3.2cqw 3.2cqw,linear-gradient(90deg,rgba(13,14,18,.08) 1px,transparent 1px) 0 0/3.2cqw 3.2cqw,#F6F1E7;color:#24252b;padding:3.4cqw 3cqw 3cqw 8cqw;font:500 2.5cqw/1.75 "Plex Mono"}
+.m-nb::before{content:"";position:absolute;left:5.4cqw;top:0;bottom:0;width:2px;background:var(--or);opacity:.6}
+.m-nb .d{font-size:1.8cqw;opacity:.55;display:block;margin-bottom:.6cqw}
+.m-nb .c{outline:2px solid var(--or);outline-offset:.3cqw;border-radius:2cqw;padding:0 .6cqw}
+.m-pi{background:#FFD84D;color:#24252b;padding:3cqw;font:700 3cqw/1.25 "Mona";display:flex;flex-direction:column;justify-content:space-between}
+.m-pi small{font:500 1.8cqw "Plex Mono";opacity:.6}
+.m-wa{background:#F6F1E7;color:#24252b;border-radius:2.4cqw 2.4cqw 2.4cqw .4cqw;padding:2.2cqw 2.6cqw;font:500 2.5cqw/1.35 "Mona"}
+.m-wa .n{font:500 1.8cqw "Plex Mono";color:#1f8f5a;display:block;margin-bottom:.8cqw}
+.m-wa .tk{display:block;text-align:right;font:500 1.7cqw "Plex Mono";opacity:.5;margin-top:.6cqw}
+.m-wa .tk i{font-style:normal;color:#39A8FF}
+.m-xl{background:#fff;color:#24252b;font:500 2.1cqw "Mona"}
+.m-xl .ti{background:#1f7a45;color:#fff;font:500 1.7cqw "Plex Mono";padding:1.1cqw 1.8cqw}
+.m-xl table{width:100%;border-collapse:collapse}
+.m-xl td{border:1px solid #d6d6d6;padding:.9cqw 1.2cqw;white-space:nowrap}
+.m-xl tr:first-child td{background:#efefef;color:#777;font-size:1.6cqw;text-align:center;padding:.5cqw}
+.m-xl td.s{outline:2px solid #1f7a45;outline-offset:-2px}
+.m-rc{background:#fbfaf6;color:#24252b;padding:2.6cqw 3cqw 4cqw;font:500 1.9cqw/1.6 "Plex Mono";-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/2.4cqw 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/2.4cqw 100%}
+.m-rc b{display:block;font-weight:500;letter-spacing:.06em;margin-bottom:.8cqw}
+.m-rc div{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(36,37,43,.3)}
+.m-rc .x{color:var(--or);font:800 2.6cqw "Mona";margin-top:1.2cqw;display:block;transform:rotate(-3deg)}
+@media(max-width:900px){.gh-g{grid-template-columns:1fr;gap:40px}.gh .pin{padding-bottom:90px}}
+.chip{font:500 11.5px "Plex Mono";padding:5px 10px;border-radius:99px;border:1px solid rgba(246,241,231,.3);white-space:nowrap}
+.chip.p{background:var(--or);border-color:var(--or);color:var(--bk)}
+.chip.r{opacity:.45}
+.scr2 .chip{border-color:rgba(246,241,231,.3)}
+/* cosa sostituisce: si barra mentre scorri */
+.via h2{font-size:clamp(20px,2vw,26px);font-weight:600;max-width:560px;margin-bottom:60px}
+.via ul{list-style:none;border-top:1.5px solid color-mix(in srgb,var(--fg),transparent 75%)}
+.via li{position:relative;display:grid;grid-template-columns:110px 1fr;align-items:center;gap:20px;padding:26px 0;border-bottom:1.5px solid color-mix(in srgb,var(--fg),transparent 75%)}
+.via li .mono{opacity:.65}
+.via .tw{font-size:clamp(40px,6.2vw,104px);line-height:.8}
+.via .tx{display:inline;line-height:.95;background:linear-gradient(var(--fg),var(--fg)) 0 48%/0% .11em no-repeat;-webkit-box-decoration-break:slice;box-decoration-break:slice}
+.via .end{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-top:70px}
+.via .end h3{font-size:clamp(56px,8vw,130px)}
+@media(max-width:700px){.via li{grid-template-columns:1fr;gap:6px}}
+
+/* demo che funziona */
+.dm-h{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:50px}
+.dm-h h2{font-size:clamp(70px,10vw,160px)}
+.dm-h p{max-width:360px;font-size:19px;font-weight:500}
+.ga{display:grid;grid-template-columns:200px 1fr;background:#16171c;color:var(--pa);border:1px solid rgba(246,241,231,.12);min-height:600px;
+ clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,0 100%)}
+.ga aside{border-right:1px solid rgba(246,241,231,.1);padding:26px 18px;display:flex;flex-direction:column;gap:6px}
+.ga aside .k{width:56px;color:var(--or);margin-bottom:26px}
+.ga aside b{font-weight:600;font-size:16px;padding:10px 12px;opacity:.5}
+.ga aside b.on{opacity:1;background:rgba(246,241,231,.07);box-shadow:inset 3px 0 var(--or)}
+.ga aside small{margin-top:auto;opacity:.5}
+.ga .mn{padding:30px 34px;min-width:0}
+.ga .hdr{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.ga h3{font-weight:800;font-stretch:112%;font-size:30px;letter-spacing:-.02em}
+.cnt{display:flex;gap:8px}
+.cnt button{display:flex;align-items:baseline;gap:8px;border:1px solid rgba(246,241,231,.18);padding:10px 14px;font:500 12.5px "Plex Mono";transition:background .25s,border-color .25s}
+.cnt button b{font:900 28px/1 "Mona";font-stretch:125%;letter-spacing:-.04em;display:inline-block}
+.cnt button[aria-pressed=true]{border-color:var(--or);background:rgba(255,90,31,.12)}
+.cnt button:first-child b{color:var(--or)}
+.add{display:grid;grid-template-columns:1.2fr auto 110px auto;gap:10px;margin:26px 0 10px;align-items:stretch}
+.add input,.add select{background:rgba(246,241,231,.06);border:1px solid rgba(246,241,231,.15);color:var(--pa);font:500 16px "Mona";padding:12px 14px;outline:0;border-radius:0}
+.add input:focus,.add select:focus{border-color:var(--or)}
+.add select{appearance:none;font-family:"Plex Mono";font-size:14px}
+.cosa{display:flex;gap:4px}
+.cosa button{border:1px solid rgba(246,241,231,.15);padding:0 12px;font-size:14px;font-weight:600}
+.cosa button[aria-pressed=true]{background:var(--pa);color:var(--bk);border-color:var(--pa)}
+.add .go{background:var(--or);color:var(--bk);font-weight:800;padding:0 20px}
+.add .go:hover{background:var(--pa)}
+.rows{list-style:none}
+.rows li{display:grid;grid-template-columns:70px 1fr auto;gap:16px;align-items:center;padding:15px 0;border-top:1px solid rgba(246,241,231,.1)}
+.rows .h{font:500 14px "Plex Mono";opacity:.6}
+.rows .n{font-weight:700;font-size:18px}
+.rows .n small{display:block;font-weight:500;font-size:14px;opacity:.55}
+.rows li.r .n{text-decoration:line-through;opacity:.45}
+.st{font:500 13px "Plex Mono";padding:9px 14px 9px 12px;border-radius:99px;border:1px solid rgba(246,241,231,.3);display:flex;gap:8px;align-items:center;min-width:132px;justify-content:center;transition:background .25s,color .25s,border-color .25s}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st.p{background:var(--or);color:var(--bk);border-color:var(--or)}
+.st.r{opacity:.5}
+.st:hover{border-color:var(--pa)}
+.toast{position:fixed;left:50%;bottom:110px;z-index:60;transform:translate(-50%,30px);opacity:0;pointer-events:none;display:flex;gap:12px;align-items:center;background:var(--pa);color:var(--bk);padding:12px 18px 12px 12px;border-radius:16px;font-size:15px;max-width:min(440px,92vw);box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.toast .k{width:38px;height:38px;flex:none;border-radius:10px;background:var(--bk);color:var(--or);display:grid;place-items:center}
+.toast .k span{width:70%}
+.dm-f{display:flex;justify-content:space-between;margin-top:18px;opacity:.6}
+@media(max-width:900px){.ga{grid-template-columns:1fr}.ga aside{display:none}.ga .mn{padding:22px 18px}.add{grid-template-columns:1fr 1fr}.add input,.cosa{grid-column:1/-1}.cosa button{padding:12px;flex:1}.rows li{grid-template-columns:52px 1fr;}.rows .st{grid-column:2;justify-self:start;margin-top:4px}.cnt{flex-wrap:wrap}.cnt button b{font-size:22px}}
+
+/* su misura */
+.mi h2{font-size:clamp(64px,9.6vw,156px)}
+.mi h2 .sl{display:inline-block;color:var(--or)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:44px 0 40px}
+.tabs button{border:1.5px solid color-mix(in srgb,var(--fg),transparent 70%);border-radius:99px;padding:12px 20px;font-weight:700;font-size:17px;transition:background .25s,color .25s,border-color .25s}
+.tabs button[aria-selected=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.tabs button:hover{border-color:var(--fg)}
+.mi-g{display:grid;grid-template-columns:1fr 1.15fr;gap:50px;align-items:start}
+.mi-g p.d{font-size:clamp(24px,2.4vw,34px);font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.mi-g ul.f{list-style:none;margin-top:30px;border-top:1.5px solid color-mix(in srgb,var(--fg),transparent 75%)}
+.mi-g ul.f li{display:flex;gap:16px;padding:15px 0;border-bottom:1.5px solid color-mix(in srgb,var(--fg),transparent 75%);font-weight:600}
+.mi-g ul.f li .mono{color:var(--or);padding-top:3px}
+.scr2{background:var(--bk);color:var(--pa);padding:26px;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%)}
+.scr2 .tp{display:flex;justify-content:space-between;margin-bottom:16px}
+.scr2 .tp b{font-weight:800;font-size:20px}
+.scr2 .tp span{opacity:.55}
+.scr2 .it{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid rgba(246,241,231,.1)}
+.scr2 .it small{display:block;opacity:.55;font-size:13.5px}
+@media(max-width:900px){.mi-g{grid-template-columns:1fr}.tabs{flex-wrap:nowrap;overflow-x:auto;margin-left:-28px;margin-right:-28px;padding:0 28px;scrollbar-width:none}.tabs button{flex:none}}
+
+/* app: tessera punti */
+.ap-g{display:grid;grid-template-columns:1fr auto 1fr;gap:50px;align-items:center}
+.ap-g h2{font-size:clamp(64px,8.4vw,140px)}
+.ap-g .lead{margin-top:30px}
+.ap-g ul{list-style:none;margin-top:30px;display:grid;gap:10px}
+.ap-g ul li{display:flex;gap:12px;font-weight:600}
+.ap-g ul li::before{content:"→";font-family:"Plex Mono"}
+.ph .scr.ca{background:var(--pa);display:flex;flex-direction:column}
+.ca .bh{display:flex;align-items:center;gap:10px;padding:10px 20px 14px}
+.ca .bh .k{width:34px;height:34px;border-radius:10px;background:var(--or);color:var(--bk);display:grid;place-items:center;font:900 17px "Mona";font-stretch:125%}
+.ca .bh b{font-weight:800;font-size:17px}
+.card{margin:0 14px;background:var(--bk);color:var(--pa);border-radius:22px;padding:18px}
+.card .tt{display:flex;justify-content:space-between;align-items:baseline}
+.card .tt b{font-weight:800;font-size:16px}
+.card .tt span{font:500 12px "Plex Mono";opacity:.6}
+.tb{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0 12px}
+.tb i{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(246,241,231,.35);display:grid;place-items:center;position:relative}
+.tb i.on{border:0;background:var(--or);color:var(--bk)}
+.tb i.on span{width:64%;transform:rotate(-14deg)}
+.tb i:last-child:not(.on)::after{content:"☕";font-size:15px;opacity:.6}
+.card p{font-size:13.5px;line-height:1.35;opacity:.85;min-height:37px}
+.ca .tim{margin:14px;background:var(--or);color:var(--bk);font-weight:800;font-size:17px;padding:15px;border-radius:16px}
+.ca .tim:active{transform:scale(.97)}
+.ca .ls{padding:4px 20px;font-size:13px}
+.ca .ls div{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid rgba(13,14,18,.12)}
+.ca .ls span:last-child{opacity:.55;font-family:"Plex Mono";font-size:11.5px}
+.ofr{position:absolute;inset:auto 0 30% 0;margin:auto;width:76%;text-align:center;background:var(--pa);color:var(--or);border:4px double var(--or);font:900 34px/1 "Mona";font-stretch:75%;text-transform:uppercase;padding:14px 10px;transform:rotate(-10deg) scale(0);opacity:0;z-index:4}
+.ofr small{display:block;font:500 12px "Plex Mono";text-transform:none;color:var(--bk);margin-top:6px}
+.nts{display:grid;gap:12px}
+.nt{display:flex;gap:12px;align-items:flex-start;background:rgba(246,241,231,.94);color:var(--bk);padding:14px 16px;border-radius:18px;font-size:15px;line-height:1.35;max-width:330px;box-shadow:0 16px 30px rgba(13,14,18,.18)}
+.nt:nth-child(2){margin-left:34px}.nt:nth-child(3){margin-left:12px}
+.nt .k{width:36px;height:36px;flex:none;border-radius:10px;background:var(--or);display:grid;place-items:center;font:900 17px "Mona";font-stretch:125%}
+.nt b{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.nt b span{font:500 11.5px "Plex Mono";opacity:.55;font-weight:500}
+@media(max-width:1100px){.ap-g{grid-template-columns:1fr auto}.nts{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}.nt:nth-child(n){margin:0;max-width:none}}
+@media(max-width:700px){.ap-g{grid-template-columns:1fr}.ap-g .ph{justify-self:center}.nts{grid-template-columns:1fr}}
+
+/* registro delle 48 ore */
+.lg h2{font-size:clamp(70px,10vw,160px);margin-bottom:60px}
+.term{border:1.5px solid color-mix(in srgb,var(--fg),transparent 80%);font:500 clamp(15px,1.5vw,21px)/1.5 "Plex Mono"}
+.term .th{display:flex;justify-content:space-between;padding:14px 22px;border-bottom:1.5px solid color-mix(in srgb,var(--fg),transparent 80%);font-size:13px;opacity:.6}
+.term .l{display:grid;grid-template-columns:130px 1fr auto;gap:24px;padding:24px 22px;border-bottom:1px dashed color-mix(in srgb,var(--fg),transparent 82%);align-items:baseline}
+.term .l:last-child{border-bottom:0}
+.term .o{color:var(--or);font-family:"Mona";font-weight:900;font-stretch:125%;font-size:clamp(30px,3vw,44px);letter-spacing:-.04em;line-height:1}
+.term .tx{min-height:1.5em}
+.term .tx::after{content:"▍";color:var(--or);opacity:0}
+.term .l.ty .tx::after{opacity:1;animation:bl .8s steps(1) infinite}
+.term .ok{color:var(--or);opacity:0;font-size:13px}
+@keyframes bl{50%{opacity:0}}
+@media(max-width:700px){.term .l{grid-template-columns:1fr;gap:8px}.term .ok{display:none}}
+</style>
+</head>
+<body>
+<main id="top">
+
+<section class="gh" data-l="bk"><div class="pin" id="gpin"><div class="wrap" style="flex:1;display:flex;flex-direction:column">
+ <div class="top"><a href="index.html" class="lock" aria-label="Forty Eight, torna alla home"><span data-m></span><b>Forty<br>Eight</b></a><span class="mono crumb"><a href="index.html#servizi">Servizi</a><i>/</i><span>(03) Gestionali e app</span></span></div>
+ <div class="gh-g">
+  <div>
+   <h1 class="t"><span>Via il</span><span><em>quadern<i>o</i>.</em></span></h1>
+   <p class="lead">Ordini, clienti, appuntamenti, magazzino. Tutto in un'app fatta su misura per come lavori tu, sul telefono e sul computer. Pronta in 48 ore.</p>
+   <div class="rd"><a class="btn mag" href="#parti"><span class="roll"><span>voglio il mio</span><span>voglio il mio</span></span><u>→</u></a><span class="mono" style="white-space:nowrap">scorri e guarda ↓</span></div>
+  </div>
+  <div class="sw" id="sw" aria-label="Cinque appunti sparsi che diventano cinque righe di un gestionale">
+   <div class="frm" id="frm" aria-hidden="true">
+    <aside><span class="k" data-m></span><i class="on"></i><i></i><i></i><i></i></aside>
+    <div class="tp"><b>Ordini · sabato 14</b><span>aggiornato adesso</span></div>
+    <div class="kp"><div><b class="cu" data-n="3">0</b><small>da fare</small></div><div><b class="cu" data-n="1">0</b><small>pronti</small></div><div><b class="cu" data-n="1">0</b><small>da ordinare</small></div></div>
+   </div>
+   <div class="fr" data-to="0" data-r="-5" style="left:2%;top:4%;width:56%;height:31%" aria-hidden="true"><div class="ms m-nb"><span class="d">sabato 14</span>Rossi, torta di riso<br>2 kg, ritira alle <span class="c">11</span></div>
+    <div class="rw"><span class="h">11:00</span><span>Rossi<small>Torta di riso, 2 kg</small></span><span class="chip p">pronto</span></div></div>
+   <div class="fr" data-to="1" data-r="6" style="left:63%;top:2%;width:33%;height:31%" aria-hidden="true"><div class="ms m-pi">Bianchi, 3 pani. Ha pagato??<small>— M.</small></div>
+    <div class="rw"><span class="h">11:30</span><span>Bianchi<small>Pane × 3 · pagato</small></span><span class="chip">da fare</span></div></div>
+   <div class="fr" data-to="2" data-r="-2" style="left:45%;top:39%;width:52%;height:23%" aria-hidden="true"><div class="ms m-wa"><span class="n">Sig. Verdi · 21:47</span>Buonasera, la crostata me la spostate a domenica?<span class="tk">21:47 <i>✓✓</i></span></div>
+    <div class="rw"><span class="h">dom</span><span>Verdi<small>Crostata, spostata a domenica</small></span><span class="chip">da fare</span></div></div>
+   <div class="fr" data-to="3" data-r="3" style="left:1%;top:43%;width:47%;height:24%" aria-hidden="true"><div class="ms m-xl"><div class="ti">ordini_DEF_v3 (2).xlsx</div><table><tr><td>A</td><td>B</td><td>C</td><td>D</td></tr><tr><td>Gino</td><td>brioche</td><td class="s">20</td><td>12:00</td></tr><tr><td>Anna</td><td>???</td><td></td><td></td></tr></table></div>
+    <div class="rw"><span class="h">12:00</span><span>Gino<small>Brioche × 20</small></span><span class="chip">da fare</span></div></div>
+   <div class="fr" data-to="4" data-r="-7" style="left:27%;top:66%;width:40%;height:31%" aria-hidden="true"><div class="ms m-rc"><b>MOLINO BASSI</b><div><span>farina 00 25kg</span><span>×2</span></div><div><span>lievito</span><span>×1</span></div><span class="x">finita! riordinare</span></div>
+    <div class="rw"><span class="h">—</span><span>Farina 00<small>Avviso al fornitore inviato</small></span><span class="chip r">ordinata</span></div></div>
+   <div class="cap mono" aria-hidden="true"><span id="capa">prima: <b>5 posti diversi</b></span><span>scorri ↓</span></div>
+  </div>
+ </div>
+</div></div></section>
+
+<section class="via" data-l="or" id="via"><div class="wrap">
+ <div class="lab mono">(01) Cosa mandiamo in pensione</div>
+ <h2>Ogni attività ha il suo sistema. Di solito è sparso in cinque posti diversi, e lo conosce bene solo una persona.</h2>
+ <ul>
+  <li><span class="mono">il registro</span><span class="tw t"><span class="tx">Il quadern<i>o</i> degli ordini</span></span></li>
+  <li><span class="mono">i conti</span><span class="tw t"><span class="tx">L'Excel del cugin<i>o</i></span></span></li>
+  <li><span class="mono">i promemoria</span><span class="tw t"><span class="tx">I post-it sul frig<i>o</i></span></span></li>
+  <li><span class="mono">i turni</span><span class="tw t"><span class="tx">Il gruppo «Turni» su WhatsApp</span></span></li>
+  <li><span class="mono">la memoria</span><span class="tw t"><span class="tx">«Chiedi a Mari<i>a</i>, lei lo sa»</span></span></li>
+ </ul>
+ <div class="end"><h3 class="t">Tutt<i>o</i> in un p<i>o</i>sto.</h3><p class="lead">E Maria finalmente si prende un giorno libero.</p></div>
+</div></section>
+
+<section data-l="bk" id="prova"><div class="wrap">
+ <div class="lab mono">(02) Provalo</div>
+ <div class="dm-h"><h2 class="t">Tocc<i>a</i> a te.</h2><p>È finto, ma funziona come quello vero. Aggiungi un ordine, poi tocca lo stato per farlo avanzare.</p></div>
+ <div class="ga" data-in>
+  <aside><span class="k" data-m></span><b class="on">Ordini</b><b>Clienti</b><b>Magazzino</b><b>Turni</b><small class="mono">Forno Aurora</small></aside>
+  <div class="mn">
+   <div class="hdr"><h3>Ordini di oggi</h3>
+    <div class="cnt" id="cnt"><button aria-pressed="false" data-s="0"><b>0</b>da fare</button><button aria-pressed="false" data-s="1"><b>0</b>pronti</button><button aria-pressed="false" data-s="2"><b>0</b>ritirati</button></div></div>
+   <form class="add" id="add" autocomplete="off">
+    <input id="an" placeholder="Nome del cliente" maxlength="20" aria-label="Nome del cliente">
+    <div class="cosa" id="ac"><button type="button" aria-pressed="true">Torta</button><button type="button" aria-pressed="false">Pane</button><button type="button" aria-pressed="false">Pizza</button></div>
+    <select id="ao" aria-label="Ora del ritiro"></select>
+    <button class="go">Aggiungi</button>
+   </form>
+   <ul class="rows" id="rows"></ul>
+  </div>
+ </div>
+ <div class="dm-f mono"><span>tocca i numeri in alto per filtrare</span><span>i dati restano solo su questa pagina</span></div>
+</div></section>
+<div class="toast" id="toast" role="status"><span class="k"><span data-m></span></span><span id="tt"></span></div>
+
+<section class="mi" data-l="pa" id="misura"><div class="wrap">
+ <div class="lab mono">(03) Su misura, davvero</div>
+ <h2 class="t">Fatt<i>o</i> per il tu<i>o</i><br><span class="sl" id="mw">forno</span>.</h2>
+ <div class="tabs" role="tablist" id="tabs"><button role="tab" aria-selected="true" data-k="forno">Forno</button><button role="tab" aria-selected="false" data-k="salone">Salone</button><button role="tab" aria-selected="false" data-k="ristorante">Ristorante</button><button role="tab" aria-selected="false" data-k="negozio">Negozio</button><button role="tab" aria-selected="false" data-k="studio">Studio</button></div>
+ <div class="mi-g" id="mig">
+  <div><p class="d" id="md"></p><ul class="f" id="mf"></ul></div>
+  <div class="scr2" id="ms"></div>
+ </div>
+</div></section>
+
+<section data-l="az" id="app"><div class="wrap">
+ <div class="lab mono">(04) E per i tuoi clienti, un'app</div>
+ <div class="ap-g">
+  <div>
+   <h2 class="t">Un'<i>a</i>pp col<br>tu<i>o</i> nome.</h2>
+   <p class="lead">I tuoi clienti la mettono sul telefono direttamente dal tuo sito, senza passare dagli store. E tu hai un modo per farti ricordare.</p>
+   <ul><li>Tessera punti, al posto dei cartoncini</li><li>Avvisi quando c'è una novità</li><li>Prenotazioni e ordini in due tocchi</li></ul>
+  </div>
+  <div class="ph"><div class="isl"></div><div class="scr ca"><div class="sb"><span>9:41</span><span>●●●</span></div>
+   <div class="bh"><span class="k">F</span><b>Forno Aurora</b></div>
+   <div class="card"><div class="tt"><b>La tua tessera</b><span id="tn">5 di 8</span></div><div class="tb" id="tb"></div><p id="tp"></p></div>
+   <button class="tim" id="tim">Timbra</button>
+   <div class="ls"><div><span>Prenota la torta</span><span>→</span></div><div><span>Orari e dove siamo</span><span>→</span></div></div>
+   <div class="ofr" id="ofr">Offerto<small>il prossimo caffè è nostro</small></div>
+  </div></div>
+  <div class="nts" id="nts">
+   <div class="nt"><span class="k">F</span><span><b>Forno Aurora<span>adesso</span></b>Le brioche sono appena uscite dal forno.</span></div>
+   <div class="nt"><span class="k">F</span><span><b>Forno Aurora<span>ieri</span></b>Domenica siamo aperti fino alle 13.</span></div>
+   <div class="nt"><span class="k">F</span><span><b>Forno Aurora<span>2 giorni fa</span></b>Ti manca un timbro al caffè offerto.</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="lg" data-l="bk" id="ore"><div class="wrap">
+ <div class="lab mono">(05) Le tue 48 ore</div>
+ <h2 class="t">Dal quadern<i>o</i><br><em>al telefon<i>o</i>.</em></h2>
+ <div class="term" id="term">
+  <div class="th"><span>registro del progetto</span><span>forty eight</span></div>
+  <div class="l"><span class="o">00</span><span class="tx" data-t="Ci mostri come lavori oggi. Anche una foto del quaderno va benissimo."></span><span class="ok">fatto ✓</span></div>
+  <div class="l"><span class="o">06</span><span class="tx" data-t="Disegniamo le schermate. Solo quelle che ti servono, niente di più."></span><span class="ok">fatto ✓</span></div>
+  <div class="l"><span class="o">24</span><span class="tx" data-t="Prima versione sul tuo telefono. La provi al banco, con i clienti veri."></span><span class="ok">fatto ✓</span></div>
+  <div class="l"><span class="o">40</span><span class="tx" data-t="Sistemiamo tutto quello che ti ha fatto perdere anche solo un secondo."></span><span class="ok">fatto ✓</span></div>
+  <div class="l"><span class="o">48</span><span class="tx" data-t="È tuo. In mezz'ora impari a usarlo, tu e chi lavora con te."></span><span class="ok">fatto ✓</span></div>
+ </div>
+</div></section>
+
+<section data-l="pa" id="domande"><div class="wrap" style="max-width:980px">
+ <div class="lab mono">(06) Prima che ce lo chiedi</div>
+ <div class="acc">
+  <details><summary>I miei dati dove finiscono?</summary><p>Restano tuoi, su server in Europa, con copie di sicurezza ogni giorno. Se un giorno vuoi andartene, te li diamo tutti in un file.</p></details>
+  <details><summary>Non sono bravo con la tecnologia. Ce la faccio?</summary><p>È fatto apposta. Ogni schermata ha solo i bottoni che usi davvero, con le parole che usi tu al banco.</p></details>
+  <details><summary>Lo possiamo usare in tre, ognuno dal suo telefono?</summary><p>Sì. Ognuno entra col suo nome, e decidi tu chi vede cosa.</p></details>
+  <details><summary>E se tra sei mesi mi serve una cosa in più?</summary><p>Ce lo dici e la aggiungiamo. Il gestionale cresce con la tua attività.</p></details>
+ </div>
+</div></section>
+
+<section class="parti" data-l="or" id="parti"><div class="wrap">
+ <h2 class="t"><i>A</i>pri<i>a</i>m<i>o</i>?</h2>
+ <div class="k4" id="k4" data-serve="un gestionale o un'app">
+  <div class="step on"><span class="mono">1 di 3</span><h3 class="w">Che attività hai?</h3><div class="opts" data-k="attività"><button>Negozio</button><button>Bar o ristorante</button><button>Forno o pasticceria</button><button>Salone</button><button>Studio</button><button>Altro</button></div></div>
+  <div class="step"><span class="mono">2 di 3</span><h3 class="w">Cosa vuoi mettere in ordine?</h3><div class="opts" data-k="serve"><button>Ordini e clienti</button><button>Appuntamenti</button><button>Magazzino</button><button>Un'app per i clienti</button><button>Non lo so ancora</button></div></div>
+  <div class="step"><span class="mono">3 di 3</span><h3 class="w">Per quando?</h3><div class="opts" data-k="quando"><button>Prima possibile</button><button>Questo mese</button><button>Ci sto pensando</button></div></div>
+  <div class="step"><span class="mono">fatto</span><h3 class="w">Ci siamo.</h3><p class="sum" id="sum"></p><a class="btn mag" id="wa" href="#" target="_blank" rel="noopener"><span class="roll"><span>mandalo su WhatsApp</span><span>mandalo su WhatsApp</span></span><u>→</u></a><button class="ul mono" id="again">ricomincia</button></div>
+ </div>
+ <div class="dots" id="dots"></div>
+</div></section>
+
+<section data-l="bk" style="padding:0"><div class="wrap"><a class="next" href="siti.html"><span class="mono">Ricominciamo dal primo · (01)</span><b>Siti <u>→</u></b></a></div></section>
+
+</main>
+<div id="spacer" aria-hidden="true"></div>
+
+<footer class="foot" id="foot"><div class="wrap">
+ <div class="ft">
+  <p class="mono">Fine della pagina. Inizio del tuo sito?</p>
+  <a class="fw" href="mailto:ciao@fortyeightstudio.it"><span>ciao@fortyeightstudio.it</span><u aria-hidden="true">→</u></a>
+ </div>
+ <div class="fg">
+  <div><span class="mono">scrivici</span><a href="#parti">WhatsApp</a><a href="mailto:ciao@fortyeightstudio.it">Email</a></div>
+  <div><span class="mono">servizi</span><a href="siti.html">Siti</a><a href="marchi.html">Marchi</a><a href="gestionali.html">Gestionali e app</a></div>
+  <div><span class="mono">dove</span><p>Bologna</p><p class="dim">e ovunque arrivi internet</p></div>
+  <div><span class="mono">orari</span><p>Lun–ven, 9–19</p><p class="dim"><i class="live"></i>il sito è sempre aperto</p></div>
+ </div>
+ <div class="mk" data-m></div>
+ <div class="bot mono"><span>© 2026 Forty Eight</span><a href="privacy.html">Privacy e cookie</a><button type="button" class="up" id="up">Torna su ↑</button></div>
+</div></footer>
+
+<nav class="dock" aria-label="Menu"><a href="index.html" class="k" data-m aria-label="Home"></a><a class="dl" href="siti.html"><span class="roll"><span>Siti</span><span>Siti</span></span></a><a class="dl" href="marchi.html"><span class="roll"><span>Marchi</span><span>Marchi</span></span></a><a class="dl" href="gestionali.html" aria-current="page"><span class="roll"><span>Gestionali e app</span><span>Gestionali e app</span></span></a><em id="clk">48:00:00</em><button class="mb" id="mb">Menu</button><a class="c" href="#parti">Parti adesso</a></nav>
+<div class="menu" id="menu"><button class="x" id="mx">chiudi</button><a href="index.html">Home</a><a href="siti.html">Siti</a><a href="marchi.html">Marchi</a><a href="gestionali.html">Gestionali e app</a><a href="#parti">Parti adesso</a></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/base.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const DESK=matchMedia("(min-width:901px)").matches;
+
+// entrata
+gsap.from(".gh h1>span",{yPercent:60,opacity:0,stagger:.1,duration:1,ease:"power4.out"});
+gsap.from(".fr .ms",{y:60,opacity:0,stagger:.08,duration:.9,delay:.25,ease:"power3.out"});
+
+// HERO: ogni appunto sparso vola nella sua riga del gestionale
+const frs=$$(".fr");frs.forEach(f=>gsap.set(f,{rotation:+f.dataset.r}));
+gsap.set("#frm",{opacity:0,scale:.94});
+const heroTl=gsap.timeline({paused:true}).to("#frm",{opacity:1,scale:1,duration:.4,ease:"power2.out"},0);
+frs.forEach((f,i)=>{const k=+f.dataset.to,at=.15+i*.13;
+ heroTl.to(f,{left:"13%",top:(34+k*11.6)+"%",width:"83%",height:"10.6%",rotation:0,duration:.6,ease:"power2.inOut"},at)
+  .to(f.querySelector(".ms"),{opacity:0,duration:.25},at+.3)
+  .to(f.querySelector(".rw"),{opacity:1,duration:.25},at+.38)});
+let counted=false;
+const countUp=()=>{if(counted)return;counted=true;$$(".cu").forEach(e=>gsap.to({v:0},{v:+e.dataset.n,duration:.8,ease:"power2.out",onUpdate(){e.textContent=Math.round(this.targets()[0].v)}}))};
+const capa=$("#capa");let capS=0;
+const onHero=p=>{heroTl.progress(p);if(p>.85)countUp();const s=p>.6?1:0;
+ if(s!==capS){capS=s;capa.innerHTML=s?"dopo: <b>un posto solo</b>":"prima: <b>5 posti diversi</b>";gsap.fromTo(capa,{y:8,opacity:0},{y:0,opacity:1,duration:.3})}};
+if(DESK&&!RM)ScrollTrigger.create({trigger:"#gpin",start:"top top",end:"+=150%",pin:true,scrub:.5,onUpdate:s=>onHero(s.progress)});
+else if(!RM)ScrollTrigger.create({trigger:"#sw",start:"top 65%",end:"bottom 30%",scrub:.5,onUpdate:s=>onHero(s.progress)});
+else{onHero(1)}
+// cosa sostituisce: ogni riga si barra mentre scorri
+$$(".via li").forEach(li=>{const tl=gsap.timeline({scrollTrigger:{trigger:li,start:"top 78%",end:"top 45%",scrub:true}});
+ tl.to(li.querySelector(".tx"),{backgroundSize:"100% .11em",ease:"none"}).to(li.querySelector(".tx"),{opacity:.38,ease:"none"},.3)});
+
+// demo: un piccolo gestionale vero
+const ST=["da fare","pronto","ritirato"],rows=$("#rows"),cnt=$$("#cnt button");let filt=-1;
+const ords=[{h:"09:30",n:"Rossi",c:"Torta",s:2},{h:"11:00",n:"Bianchi",c:"Pane",s:1},{h:"12:30",n:"Lucia",c:"Torta",s:0},{h:"17:00",n:"Gino",c:"Pizza",s:0}];
+const ao=$("#ao");for(let h=8;h<20;h++)["00","30"].forEach(m=>ao.insertAdjacentHTML("beforeend",`<option>${String(h).padStart(2,"0")}:${m}</option>`));ao.value="15:00";
+let ac="Torta";$$("#ac button").forEach(b=>b.onclick=()=>{$$("#ac button").forEach(x=>x.setAttribute("aria-pressed",x===b));ac=b.textContent});
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const counts=()=>cnt.forEach((b,i)=>{const n=ords.filter(o=>o.s===i).length,e=b.querySelector("b");if(e.textContent!=n){e.textContent=n;gsap.fromTo(e,{scale:1.5},{scale:1,duration:.5,ease:"back.out(3)"})}});
+const render=()=>{ords.sort((a,b)=>a.h.localeCompare(b.h));
+ rows.innerHTML=ords.map((o,i)=>(filt<0||o.s===filt)?`<li class="${o.s===2?"r":""}" data-i="${i}"><span class="h">${o.h}</span><span class="n">${esc(o.n)}<small>${o.c}</small></span><button class="st ${["","p","r"][o.s]}" aria-label="Stato: ${ST[o.s]}, tocca per cambiarlo">${ST[o.s]}</button></li>`:"").join("")||`<li><span></span><span class="n"><small>Niente qui. Tocca di nuovo il numero per vedere tutto.</small></span></li>`;
+ counts()};
+const toast=t=>{$("#tt").textContent=t;gsap.killTweensOf("#toast");gsap.timeline().to("#toast",{opacity:1,y:0,x:"-50%",duration:.4,ease:"back.out(2)"}).to("#toast",{opacity:0,y:30,duration:.3},"+=2.6")};
+gsap.set("#toast",{x:"-50%",y:30});
+rows.addEventListener("click",e=>{const b=e.target.closest(".st");if(!b)return;const o=ords[b.closest("li").dataset.i];o.s=(o.s+1)%3;
+ if(o.s===1)toast(`Messaggio inviato a ${o.n}: «Il tuo ordine è pronto, ti aspettiamo.»`);
+ if(o.s===2)toast(`${o.n} ha ritirato. Ordine chiuso.`);render()});
+$("#add").addEventListener("submit",e=>{e.preventDefault();const n=$("#an").value.trim();if(!n){$("#an").focus();gsap.fromTo("#an",{x:-8},{x:0,duration:.4,ease:"elastic.out(1,.3)"});return}
+ ords.push({h:ao.value,n,c:ac,s:0});filt=-1;cnt.forEach(b=>b.setAttribute("aria-pressed",false));render();$("#an").value="";
+ const li=[...rows.children].find(l=>ords[l.dataset.i]?.n===n);if(li)gsap.from(li,{backgroundColor:"rgba(255,90,31,.35)",x:-20,opacity:0,duration:.8})});
+cnt.forEach((b,i)=>b.onclick=()=>{filt=filt===i?-1:i;cnt.forEach((x,k)=>x.setAttribute("aria-pressed",k===filt));render()});
+render();
+
+// su misura: cambia attività, cambia tutto
+const MI={
+ forno:{d:"Ordini delle torte, ritiri del sabato e cosa sfornare domani, senza rileggere il quaderno.",f:["Ordini con data e ora di ritiro","Avviso al cliente quando è pronto","Lista di cosa preparare per domani"],t:"Ritiri di sabato",r:[["Torta di riso, 2 kg","Rossi · 11:00","pronto"],["Crostata albicocca","Verdi · 12:30","da fare"],["Brioche × 20","Gino · 8:00","ritirato"],["Pane di segale × 3","Bianchi · 17:00","da fare"]]},
+ salone:{d:"L'agenda, le schede dei clienti con colore e trattamenti, e il promemoria il giorno prima.",f:["Agenda per poltrona e persona","Scheda cliente: colore, note, storico","Promemoria automatico il giorno prima"],t:"Agenda di oggi",r:[["Taglio e piega","Giulia · 9:30","confermato"],["Colore 6.34","Marta · 11:00","confermato"],["Barba","Luca · 13:00","in attesa"],["Taglio bimbo","Leo · 16:30","confermato"]]},
+ ristorante:{d:"Prenotazioni, tavoli, turni del personale e ordini ai fornitori, tutto sotto mano.",f:["Prenotazioni con tavolo e allergie","Turni della settimana per tutti","Ordini ai fornitori in un tocco"],t:"Stasera",r:[["Tavolo 4 · 2 persone","Ferri · 20:00","confermato"],["Tavolo 7 · 6 persone","Compleanno · 20:30","confermato"],["Tavolo 2 · 4 persone","Neri · 21:00","celiaco"],["Ordine pesce","Fornitore · domani 7:00","inviato"]]},
+ negozio:{d:"Cosa c'è in magazzino, cosa sta finendo, chi sono i clienti fissi e cosa hai venduto oggi.",f:["Magazzino che si aggiorna da solo","Avviso quando un articolo sta finendo","Clienti fissi e loro preferenze"],t:"Magazzino",r:[["Maglione lana blu, M","3 rimasti","in esaurimento"],["Sciarpa grigia","12 rimasti","ok"],["Guanti pelle, S","0 rimasti","da ordinare"],["Cappello panno","7 rimasti","ok"]]},
+ studio:{d:"Pratiche, scadenze, documenti dei clienti e chi se ne sta occupando, senza mille email.",f:["Pratiche con stato e responsabile","Scadenze che ti avvisano prima","Documenti dei clienti in un posto"],t:"Questa settimana",r:[["Dichiarazione Rossi","scade giovedì","in corso"],["Pratica Bianchi Srl","Anna","da firmare"],["Contratto Verdi","scade lunedì","urgente"],["Visura Neri","Paolo","fatto"]]}};
+const tabs=$$("#tabs button");
+const showMi=(k,first)=>{const m=MI[k];const put=()=>{$("#mw").textContent=k;$("#md").textContent=m.d;
+ $("#mf").innerHTML=m.f.map((x,i)=>`<li><span class="mono">0${i+1}</span>${x}</li>`).join("");
+ $("#ms").innerHTML=`<div class="tp"><b>${m.t}</b><span class="mono">${$$("#tabs button").find(b=>b.dataset.k===k).textContent}</span></div>`+m.r.map(r=>`<div class="it"><span>${r[0]}<small>${r[1]}</small></span><span class="chip ${/pronto|confermato|ok|fatto|inviato/.test(r[2])?"":"p"}">${r[2]}</span></div>`).join("")};
+ if(first)return put();
+ gsap.to(["#mw","#md","#mf","#ms .it"],{opacity:0,y:-14,duration:.2,onComplete:()=>{put();gsap.fromTo(["#mw","#md","#mf li","#ms .it"],{opacity:0,y:18},{opacity:1,y:0,stagger:.04,duration:.45,ease:"power3.out"})},overwrite:true})};
+tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.setAttribute("aria-selected",x===b));showMi(b.dataset.k)});
+showMi("forno",true);
+
+// app: tessera punti da timbrare
+const tb=$("#tb");let pts=5;const N=8;
+tb.innerHTML="<i></i>".repeat(N);
+const stamp=`<span>${document.querySelector("[data-m] svg").outerHTML}</span>`;
+const paintT=(anim)=>{[...tb.children].forEach((c,i)=>{const on=i<pts;if(on&&!c.classList.contains("on")){c.classList.add("on");c.innerHTML=stamp;if(anim)gsap.from(c,{scale:1.8,rotate:-30,opacity:0,duration:.5,ease:"back.out(2.5)"})}if(!on){c.classList.remove("on");c.innerHTML=""}});
+ $("#tn").textContent=`${pts} di ${N}`;
+ $("#tp").textContent=pts<N?`Ancora ${N-pts} e il prossimo caffè lo offriamo noi.`:"Fatto! Mostra la tessera alla cassa.";
+ $("#tim").textContent=pts<N?"Timbra":"Ricomincia"};
+$("#tim").onclick=()=>{if(pts>=N){pts=0;gsap.to("#ofr",{scale:0,opacity:0,duration:.3});return paintT()}
+ pts++;paintT(true);if(pts===N)gsap.to("#ofr",{scale:1,opacity:1,rotate:-10,duration:.6,delay:.2,ease:"back.out(2)"})};
+paintT();
+gsap.from("#nts .nt",{x:60,opacity:0,stagger:.18,duration:.8,ease:"power3.out",scrollTrigger:{trigger:"#nts",start:"top 80%"}});
+
+// registro: le righe si scrivono da sole
+$$("#term .l").forEach((l,i)=>{const tx=l.querySelector(".tx"),t=tx.dataset.t;
+ if(RM){tx.textContent=t;l.querySelector(".ok").style.opacity=1;return}
+ ScrollTrigger.create({trigger:l,start:"top 82%",once:true,onEnter:()=>{l.classList.add("ty");const o={n:0};
+  gsap.to(o,{n:t.length,duration:t.length*.022,delay:.15,ease:"none",onUpdate:()=>tx.textContent=t.slice(0,Math.round(o.n)),
+   onComplete:()=>{l.classList.remove("ty");gsap.to(l.querySelector(".ok"),{opacity:1,duration:.3})}})}})});
+</script>
+</body>
+</html>

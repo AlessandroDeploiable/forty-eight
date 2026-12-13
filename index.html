@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forty Eight · Il tuo negozio online in 48 ore</title>
+<meta name="description" content="Siti, marchi, gestionali e app per botteghe, bar, studi e negozi. Online in 48 ore.">
+<meta name="theme-color" content="#0D0E12">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Forty Eight">
+<meta property="og:title" content="Forty Eight · Il tuo negozio online in 48 ore">
+<meta property="og:description" content="Siti, marchi, gestionali e app per botteghe, bar, studi e negozi. Online in 48 ore.">
+<meta property="og:image" content="https://fortyeightstudio.it/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://fortyeightstudio.it/">
+<link rel="stylesheet" href="css/base.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230D0E12%27/%3E%3Ctext x=%2732%27 y=%2743%27 text-anchor=%27middle%27 font-family=%27Arial Black,Arial%27 font-weight=%27900%27 font-style=%27italic%27 font-size=%2730%27 fill=%27%23FF5A1F%27%3E48%3C/text%3E%3C/svg%3E">
+<script>try{if(sessionStorage.pt)document.documentElement.classList.add("pt-in")}catch(e){}</script>
+<style>
+/* A1 sipario */
+.cur{position:fixed;inset:0;z-index:100;background:var(--bk);color:var(--or);display:grid;place-items:center}
+.cur .in{display:grid;gap:22px;justify-items:center}
+.cur .mk{width:min(46vw,380px)}
+.cur .ct{font:500 15px "Plex Mono",monospace;color:var(--pa)}
+.js-off .cur{display:none}
+
+/* HERO */
+.hero{padding:28px 0 110px;min-height:100svh}
+.hero .top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.st{display:flex;align-items:center;gap:9px}
+.st::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--pa)}
+.hero h1{font-size:clamp(70px,15.4vw,236px);margin-top:50px;position:relative}
+.hero h1>span{display:block}
+.hero h1 .r{text-align:right}
+.rot{display:inline-grid;overflow:hidden;vertical-align:top;height:.84em;color:var(--ac)}
+.rot>b{grid-area:1/1;font-weight:inherit}
+.rot>b+b{transform:translateY(105%)}
+.hero .sub{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-top:60px}
+.cta{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+@media(max-width:760px){.hero .sub{grid-template-columns:1fr}}
+.float{position:absolute;z-index:3;text-transform:none;letter-spacing:0;line-height:1.4}
+.rc{background:var(--pa);color:var(--bk);padding:22px 20px 34px;width:250px;font:500 13px/1.5 "Plex Mono",monospace;
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/14px 100%}
+.rc .k{width:74px;margin-bottom:10px}
+.rc .l{display:flex;justify-content:space-between;gap:10px}
+.rc hr{border:0;border-top:1.5px dashed var(--bk);margin:10px 0;opacity:.5}
+.rc .tot{font:900 34px/1 "Mona";font-stretch:125%;letter-spacing:-.04em}
+.rcw{filter:drop-shadow(0 24px 30px rgba(13,14,18,.28))}
+.stamp{width:170px;height:170px}
+.stamp svg.ring{position:absolute;inset:0;animation:spin 24s linear infinite}
+.stamp .c{position:absolute;inset:38px;border-radius:50%;background:var(--bk);color:var(--or);display:grid;place-items:center}
+.stamp .c span{width:72%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tagk{background:var(--bk);color:var(--pa);padding:12px 18px;font-weight:900;font-stretch:125%;letter-spacing:-.03em;font-size:22px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.tagk.a{background:var(--az);color:var(--bk)}
+@media(max-width:760px){.float.rcw{display:none}.stamp{width:120px;height:120px}.stamp .c{inset:27px}.tagk{font-size:16px}}
+
+/* T2 discorso */
+.man{font-size:clamp(38px,6vw,94px);line-height:1;max-width:1200px}
+.man .n{font-weight:900;font-stretch:75%;text-transform:uppercase}
+.man .x{font-weight:900;font-stretch:125%;letter-spacing:-.05em}
+.man .wd{opacity:.16}
+.ico{display:inline-grid;place-items:center;width:.86em;height:.86em;vertical-align:-.1em;margin:0 .06em;background:var(--c,var(--or));color:var(--bk);transform:rotate(var(--r,-6deg));clip-path:polygon(0 0,78% 0,100% 22%,100% 100%,22% 100%,0 78%)}
+.ico.rd{clip-path:none;border-radius:50%}
+.ico svg{width:58%}
+
+/* servizi: righe con P2 riempimento dal punto di ingresso */
+.rows a{display:grid;grid-template-columns:90px 1fr auto 70px;gap:24px;align-items:center;padding:24px 22px;border-top:1.5px solid color-mix(in srgb,var(--fg),transparent 75%);position:relative;overflow:hidden;isolation:isolate}
+.rows a:last-child{border-bottom:1.5px solid color-mix(in srgb,var(--fg),transparent 75%)}
+.rows a::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:10px;height:10px;border-radius:50%;background:var(--c);transform:translate(-50%,-50%) scale(0);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.rows a:hover::before{transform:translate(-50%,-50%) scale(260)}
+.rows a:hover{color:var(--bk)}
+.rows h3{font-size:clamp(54px,9vw,140px)}
+.rows p{max-width:260px;font-size:16px;text-align:right}
+.rows .ar{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;border:1.5px solid currentColor;font-size:26px;transition:transform .35s}
+.rows a:hover .ar{transform:rotate(-45deg)}
+@media(max-width:800px){.rows a{grid-template-columns:1fr 60px;padding:18px 6px}.rows a>.mono,.rows p{display:none}}
+
+/* S2 lavori che si impilano */
+.cases{display:grid;gap:30px}
+.case{position:sticky;top:90px;display:grid;grid-template-columns:.85fr 1.6fr;gap:40px;align-items:center;padding:34px;min-height:560px;background:var(--cb);color:var(--cf);transform-origin:50% 0;
+ clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,34px 100%,0 calc(100% - 34px))}
+.case h3{font-size:clamp(56px,7vw,110px);margin:16px 0 20px}
+.case ul{list-style:none;display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.case li{border:1.5px solid currentColor;border-radius:99px;padding:6px 13px;font:500 13px "Plex Mono",monospace}
+.shots{position:relative}
+.shots .d,.shots .p{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.case:hover .shots .d{transform:translateY(-10px)}
+.case:hover .shots .p{transform:translateY(-22px) rotate(-3deg)}
+.shots .d{width:100%;display:block;box-shadow:0 30px 60px rgba(13,14,18,.35)}
+.shots .p{position:absolute;right:-14px;bottom:-30px;width:22%;border-radius:18px;border:5px solid var(--bk);box-shadow:0 24px 40px rgba(13,14,18,.4)}
+@media(max-width:900px){.case{position:relative;top:0;grid-template-columns:1fr;min-height:0}.shots .p{right:0}}
+
+/* S9 le 48 ore */
+.ore{padding:0}
+.ore .pin{height:100svh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+.ore h2{font-size:clamp(60px,10vw,160px)}
+.tl{position:relative;margin-top:70px;padding:130px 0}
+.tl .line{display:grid;grid-template-columns:repeat(48,1fr);gap:4px;height:46px}
+.tl .line i{background:var(--fg);opacity:.2}
+.tl .line i.on{opacity:1}
+.tl .line i:nth-child(12n){height:64px;margin-top:-9px}
+.car{position:absolute;top:96px;left:0;width:70px;color:var(--ac)}
+.stop{position:absolute;width:230px;left:var(--x);transform:translateX(var(--tx,0));opacity:.3;transition:opacity .3s}
+.stop.on{opacity:1}
+.stop.u{bottom:calc(100% - 90px)}.stop.d{top:calc(100% - 112px)}
+.stop b{display:block;font-size:28px}
+.stop .mono{display:inline-block;background:var(--fg);color:var(--bg);padding:5px 10px;margin-bottom:8px}
+.stop.e{--tx:-100%;text-align:right}
+.big{position:absolute;right:0;top:0;font-size:clamp(56px,6.5vw,104px);line-height:.85}
+@media(max-width:800px){.stop{width:140px;font-size:14px}.stop b{font-size:19px}.big{display:none}}
+
+/* chat */
+#domande{min-height:115svh;display:flex;align-items:center}
+.chat{max-width:860px;margin:0 auto;display:grid;gap:14px}
+.q,.a{max-width:76%;padding:16px 20px;font-size:18px;line-height:1.35}
+.q{border:1.5px solid color-mix(in srgb,var(--fg),transparent 70%);background:color-mix(in srgb,var(--fg),transparent 92%);border-radius:22px 22px 22px 4px;justify-self:start}
+.a{background:var(--fg);color:var(--bg);transition:background .7s,color .7s;font-weight:600;border-radius:22px 22px 4px 22px;justify-self:end;display:grid;grid-template-columns:1fr 44px;gap:14px;align-items:end}
+.a>span{width:44px;height:44px;border-radius:50%;background:var(--ac);color:var(--fg);display:grid;place-items:center}
+.a>span svg{width:72%}
+.a.z{background:var(--az);color:var(--bk)}.a.p{background:var(--pa)}
+
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Forty Eight","url":"https://fortyeightstudio.it/","email":"ciao@fortyeightstudio.it","areaServed":"IT","address":{"@type":"PostalAddress","addressLocality":"Bologna","addressCountry":"IT"},"description":"Siti, marchi, gestionali e app per negozi, bar, forni, saloni e studi. Pronti in 48 ore."}</script>
+</head>
+<body>
+<div class="cur" id="cur" aria-hidden="true"><div class="in"><div class="mk" data-m></div><div class="ct" id="curc">00:00:00</div></div></div>
+
+<main id="top">
+
+<section class="hero" data-l="or"><div class="wrap">
+ <div class="top"><a href="#top" class="lock" aria-label="Forty Eight"><span data-m></span><b>Forty<br>Eight</b></a><span class="mono st">Bologna · aperti adesso</span></div>
+ <h1 class="t">
+  <span>Il tuo</span>
+  <span><span class="rot" id="rot"><b class="on">neg<i>o</i>zio</b><b>b<i>a</i>r</b><b>f<i>o</i>rno</b><b>sal<i>o</i>ne</b><b>rist<i>o</i>rante</b><b>studi<i>o</i></b></span></span>
+  <span class="r">online in</span>
+  <span>48 <i>o</i>re.</span>
+  <span class="float rcw" style="right:2%;top:-6%;transform:rotate(7deg)"><span class="rc" style="display:block"><span class="k" data-m style="display:block"></span><span class="l"><span>Sito vetrina</span><span>1</span></span><span class="l"><span>Consegna</span><span>48 h</span></span><hr><span class="l"><span>Pronto in</span></span><span class="tot" style="display:block">48 ore</span></span></span>
+  <span class="float stamp" style="right:30%;bottom:-6%"><svg class="ring" viewBox="0 0 176 176" aria-hidden="true"><defs><path id="cp" d="M88 88m-72 0a72 72 0 1 1 144 0a72 72 0 1 1-144 0"/></defs><circle cx="88" cy="88" r="87" fill="#F6F1E7"/><text font-family="Plex Mono" font-weight="500" font-size="13.4" fill="#0D0E12"><textPath href="#cp" textLength="446">online in 48 ore · online in 48 ore · online in 48 ore · </textPath></text></svg><span class="c"><span data-m></span></span></span>
+  <span class="float tagk a" style="right:4%;top:40%;transform:rotate(-6deg)">Lunedì ci sentiamo</span>
+  <span class="float tagk" style="left:44%;top:63%;transform:rotate(4deg)">Mercoledì sei online</span>
+ </h1>
+ <div class="sub"><p class="lead">Siti, marchi, gestionali e app per botteghe, bar, studi e negozi. Fatti bene, in due giorni, da persone che rispondono al telefono.</p>
+  <div class="cta"><a href="#parti" class="btn mag"><span class="roll"><span>parti adesso</span><span>parti adesso</span></span><u>→</u></a><a href="#lavori" class="ul">guarda i lavori</a></div></div>
+</div></section>
+
+<section data-l="pa" id="cosa"><div class="wrap">
+ <div class="lab mono">(01) Chi siamo, in una frase</div>
+ <p class="man" id="man"><span class="n">Facciamo</span> <span class="x">siti</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18"/></svg></span> <span class="x">marchi</span><span class="ico rd" style="--c:#39A8FF;--r:8deg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 7.4L22 12l-7.4 2.6L12 23l-2.6-8.4L2 12l7.4-3.6z"/></svg></span> <span class="x">gestionali</span><span class="ico" style="--c:#0D0E12;color:#FF5A1F;--r:5deg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h4v8H3zM10 3h4v18h-4zM17 9h4v12h-4z"/></svg></span> <span class="n">e</span> <span class="x">app</span><span class="ico" style="--r:-4deg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg></span> <span class="n">per chi ha una bottega e</span> <span class="x ac">poco tempo.</span> <span class="n">Tu pensi al negozio, al resto pensiamo noi.</span></p>
+</div></section>
+
+<section data-l="bk" id="servizi"><div class="wrap">
+ <div class="lab mono">(02) Cosa facciamo</div>
+ <div class="rows">
+  <a href="siti.html" style="--c:#FF5A1F"><span class="mono">(01)</span><h3 class="t">S<i>i</i>ti</h3><p>Vetrina, menu, prenotazioni.</p><span class="ar">→</span></a>
+  <a href="marchi.html" style="--c:#F6F1E7"><span class="mono">(02)</span><h3 class="t">M<i>a</i>rchi</h3><p>Nome, logo, colori, insegna.</p><span class="ar">→</span></a>
+  <a href="gestionali.html" style="--c:#39A8FF"><span class="mono">(03)</span><h3 class="t">Gesti<i>o</i>nali</h3><p>Ordini, clienti, magazzino. Al posto del quaderno.</p><span class="ar">→</span></a>
+  <a href="gestionali.html#app" style="--c:#FF5A1F"><span class="mono">(04)</span><h3 class="t"><i>A</i>pp</h3><p>Quella che i tuoi clienti aprono davvero.</p><span class="ar">→</span></a>
+ </div>
+</div></section>
+
+<section data-l="pa" id="lavori"><div class="wrap">
+ <div class="lab mono">(03) Lavori — botteghe vere, a Bologna</div>
+ <div class="cases">
+  <article class="case" style="--cb:#0D0E12;--cf:#F6F1E7"><div><span class="mono">chef a domicilio</span><h3 class="t">D<i>a</i>|Tè</h3><p>Uno chef che cucina a casa tua. Volevamo che sembrasse una festa, non un ristorante: colori forti, adesivi, prenotazione in due tocchi.</p><ul><li>marchio</li><li>sito</li><li>gestionale</li></ul></div><div class="shots"><img class="d" src="img/dete.jpg" alt="Il sito di Da|Tè da computer" loading="lazy"><img class="p" src="img/dete-m.jpg" alt="Il sito di Da|Tè da telefono" loading="lazy"></div></article>
+  <article class="case" style="--cb:#FF5A1F;--cf:#0D0E12"><div><span class="mono">gioielleria</span><h3 class="t">Serr<i>a</i>zanetti</h3><p>Gioielli e argenti in via degli Orefici. Qui serviva il contrario della fretta: silenzio, foto grandi, nessun effetto di troppo.</p><ul><li>sito</li><li>foto</li></ul></div><div class="shots"><img class="d" src="img/serrazanetti.jpg" alt="Il sito della gioielleria Serrazanetti da computer" loading="lazy"><img class="p" src="img/serrazanetti-m.jpg" alt="Il sito della gioielleria Serrazanetti da telefono" loading="lazy"></div></article>
+ </div>
+</div></section>
+
+<section class="ore" data-l="az" id="ore"><div class="pin" id="pin"><div class="wrap">
+ <div class="lab mono">(04) Come funziona</div>
+ <h2 class="t">Due gi<i>o</i>rni, <em>c<i>o</i>ntati.</em></h2>
+ <div class="tl">
+  <span class="big w" id="oreN">00</span>
+  <div class="stop u" style="--x:0%" data-h="0"><span class="mono">ora 0</span><b class="w">Ci sentiamo</b><p>Ci dici cosa fai e cosa ti serve.</p></div>
+  <div class="stop d" style="--x:25%" data-h="12"><span class="mono">ora 12</span><b class="w">Prima bozza</b><p>La vedi sul tuo telefono.</p></div>
+  <div class="stop u" style="--x:62.5%" data-h="30"><span class="mono">ora 30</span><b class="w">Correzioni</b><p>Cambiamo quello che non ti torna.</p></div>
+  <div class="stop d e" style="--x:100%" data-h="47"><span class="mono">ora 48</span><b class="w">Online</b><p>Il sito è aperto, come il negozio.</p></div>
+  <div class="line" id="line"></div>
+  <div class="car" id="car" data-m></div>
+ </div>
+</div></div></section>
+
+<section data-l="bk" id="domande"><div class="wrap">
+ <div class="lab mono">(05) Le domande che ci fanno tutti</div>
+ <div class="chat" id="chat">
+  <div class="q">Quanto costa?</div>
+  <div class="a"><div>Dipende da cosa ti serve. Il prezzo te lo diciamo prima di partire, e quello resta.</div><span data-m></span></div>
+  <div class="q">Davvero in due giorni?</div>
+  <div class="a z"><div>Sì. Le 48 ore partono quando abbiamo testi e foto. Se non li hai, ti aiutiamo noi.</div><span data-m></span></div>
+  <div class="q">Io di computer non ci capisco niente.</div>
+  <div class="a p"><div>Va benissimo. Il sito lo aggiorni dal telefono, come quando mandi un messaggio.</div><span data-m></span></div>
+  <div class="q">E se poi non mi piace?</div>
+  <div class="a"><div>Lo cambiamo finché ti piace. Si va online solo quando dici tu.</div><span data-m></span></div>
+ </div>
+</div></section>
+
+<section class="parti" data-l="or" id="parti"><div class="wrap">
+ <h2 class="t"><i>A</i>pri<i>a</i>m<i>o</i>?</h2>
+ <div class="k4" id="k4">
+  <div class="step on"><span class="mono">1 di 3</span><h3 class="w">Che attività hai?</h3><div class="opts" data-k="attività"><button>Negozio</button><button>Bar o ristorante</button><button>Forno o pasticceria</button><button>Studio</button><button>Artigiano</button><button>Altro</button></div></div>
+  <div class="step"><span class="mono">2 di 3</span><h3 class="w">Cosa ti serve?</h3><div class="opts" data-k="serve"><button>Un sito</button><button>Un marchio</button><button>Un gestionale</button><button>Un'app</button><button>Non lo so ancora</button></div></div>
+  <div class="step"><span class="mono">3 di 3</span><h3 class="w">Per quando?</h3><div class="opts" data-k="quando"><button>Prima possibile</button><button>Questo mese</button><button>Ci sto pensando</button></div></div>
+  <div class="step"><span class="mono">fatto</span><h3 class="w">Ci siamo.</h3><p class="sum" id="sum"></p><a class="btn mag" id="wa" href="#" target="_blank" rel="noopener"><span class="roll"><span>mandalo su WhatsApp</span><span>mandalo su WhatsApp</span></span><u>→</u></a><button class="ul mono" id="again">ricomincia</button></div>
+ </div>
+ <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+</div></section>
+
+</main>
+<div id="spacer" aria-hidden="true"></div>
+
+<footer class="foot" id="foot"><div class="wrap">
+ <div class="ft">
+  <p class="mono">Fine della pagina. Inizio del tuo sito?</p>
+  <a class="fw" href="mailto:ciao@fortyeightstudio.it"><span>ciao@fortyeightstudio.it</span><u aria-hidden="true">→</u></a>
+ </div>
+ <div class="fg">
+  <div><span class="mono">scrivici</span><a href="#parti">WhatsApp</a><a href="mailto:ciao@fortyeightstudio.it">Email</a></div>
+  <div><span class="mono">servizi</span><a href="siti.html">Siti</a><a href="marchi.html">Marchi</a><a href="gestionali.html">Gestionali e app</a></div>
+  <div><span class="mono">dove</span><p>Bologna</p><p class="dim">e ovunque arrivi internet</p></div>
+  <div><span class="mono">orari</span><p>Lun–ven, 9–19</p><p class="dim"><i class="live"></i>il sito è sempre aperto</p></div>
+ </div>
+ <div class="mk" data-m></div>
+ <div class="bot mono"><span>© 2026 Forty Eight</span><a href="privacy.html">Privacy e cookie</a><button type="button" class="up" id="up">Torna su ↑</button></div>
+</div></footer>
+
+<nav class="dock" aria-label="Menu"><a href="#top" class="k" data-m aria-label="Inizio"></a><a class="dl" href="#servizi"><span class="roll"><span>Cosa facciamo</span><span>Cosa facciamo</span></span></a><a class="dl" href="#lavori"><span class="roll"><span>Lavori</span><span>Lavori</span></span></a><a class="dl" href="#ore"><span class="roll"><span>Come funziona</span><span>Come funziona</span></span></a><em id="clk">48:00:00</em><button class="mb" id="mb">Menu</button><a class="c" href="#parti">Parti adesso</a></nav>
+<div class="menu" id="menu"><button class="x" id="mx">chiudi</button><a href="siti.html">Siti</a><a href="marchi.html">Marchi</a><a href="gestionali.html">Gestionali e app</a><a href="#lavori">Lavori</a><a href="#parti">Parti adesso</a></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/base.js"></script>
+<script>
+// A1 sipario
+const cur=document.getElementById("cur");
+if(RM||sessionStorage.f48){cur.remove()}else{sessionStorage.f48=1;const o={h:0},c=document.getElementById("curc");
+ gsap.timeline().to(o,{h:48,duration:1.3,ease:"power2.inOut",onUpdate:()=>c.textContent=p2(Math.round(o.h))+":00:00"})
+ .to(cur,{clipPath:"inset(0 0 100% 0)",duration:.9,ease:"power4.inOut"},"+=.15").add(()=>cur.remove())
+ .from(".hero h1>span",{yPercent:40,opacity:0,stagger:.07,duration:.9,ease:"power3.out"},"-=.45")
+ .from(".hero .float",{scale:.6,opacity:0,stagger:.08,duration:.6,ease:"back.out(2)"},"-=.5")}
+
+// T8 parola che cambia
+const rw=[...document.querySelectorAll("#rot b")];let ri=0;
+if(!RM)setInterval(()=>{const a=rw[ri];ri=(ri+1)%rw.length;const b=rw[ri];
+ gsap.to(a,{yPercent:-105,duration:.6,ease:"power3.inOut"});gsap.fromTo(b,{yPercent:105},{yPercent:0,duration:.6,ease:"power3.inOut"})},2300);
+gsap.set(rw,{y:0,yPercent:i=>i?105:0});
+
+// T2 parole che si accendono
+const man=document.getElementById("man");
+man.querySelectorAll(".n,.x").forEach(el=>{el.innerHTML=el.textContent.split(" ").map(w=>`<span class="wd">${w}</span>`).join(" ")});
+gsap.to("#man .wd",{opacity:1,stagger:.1,ease:"none",scrollTrigger:{trigger:man,start:"top 75%",end:"bottom 45%",scrub:true}});
+gsap.from("#man .ico",{scale:0,rotate:-40,stagger:.15,ease:"back.out(2)",scrollTrigger:{trigger:man,start:"top 70%",end:"bottom 50%",scrub:true}});
+
+// P2 riempimento dal punto di ingresso
+document.querySelectorAll(".rows a").forEach(a=>a.addEventListener("pointerenter",e=>{const r=a.getBoundingClientRect();a.style.setProperty("--x",e.clientX-r.left+"px");a.style.setProperty("--y",e.clientY-r.top+"px")}));
+gsap.from(".rows a",{yPercent:30,opacity:0,stagger:.1,duration:.8,ease:"power3.out",scrollTrigger:{trigger:".rows",start:"top 80%"}});
+
+// S2 lavori che si impilano
+const cs=[...document.querySelectorAll(".case")];
+if(matchMedia("(min-width:901px)").matches)cs.forEach((c,i)=>{if(i<cs.length-1)gsap.to(c,{scale:.94,ease:"none",scrollTrigger:{trigger:cs[i+1],start:"top bottom",end:"top 90px",scrub:true}})});
+
+// S9 le 48 ore: la riga si disegna e il 48 ci corre sopra
+const line=document.getElementById("line");line.innerHTML="<i></i>".repeat(48);
+const tk=[...line.children],car=document.getElementById("car"),oreN=document.getElementById("oreN"),stops=[...document.querySelectorAll(".stop")];
+const setH=f=>{const h=Math.min(47,Math.floor(f*48));car.style.left=`calc(${f*100}% - ${f*70}px)`;tk.forEach((t,i)=>t.classList.toggle("on",i<=h&&f>0));
+ oreN.textContent=p2(Math.round(f*48));stops.forEach(s=>s.classList.toggle("on",f*48>=+s.dataset.h))};
+setH(0);
+ScrollTrigger.create({trigger:"#pin",start:"top top",end:"+=140%",pin:true,scrub:true,onUpdate:s=>setH(s.progress)});
+
+// chat: i messaggi arrivano uno alla volta
+gsap.from("#chat>div",{y:30,opacity:0,scale:.96,stagger:.35,duration:.5,ease:"back.out(1.6)",scrollTrigger:{trigger:"#chat",start:"top 70%"}});
+
+</script>
+</body>
+</html>

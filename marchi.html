@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marchi · Forty Eight</title>
+<meta name="description" content="Nome, logo, colori, insegna. Un marchio per negozi, bar, forni, saloni e studi che si ricorda al primo sguardo. Pronto in 48 ore.">
+<meta name="theme-color" content="#0D0E12">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Forty Eight">
+<meta property="og:title" content="Marchi · Forty Eight">
+<meta property="og:description" content="Nome, logo, colori, insegna. Un marchio per negozi, bar, forni, saloni e studi che si ricorda al primo sguardo. Pronto in 48 ore.">
+<meta property="og:image" content="https://fortyeightstudio.it/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://fortyeightstudio.it/marchi.html">
+<link rel="stylesheet" href="css/base.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230D0E12%27/%3E%3Ctext x=%2732%27 y=%2743%27 text-anchor=%27middle%27 font-family=%27Arial Black,Arial%27 font-weight=%27900%27 font-style=%27italic%27 font-size=%2730%27 fill=%27%23FF5A1F%27%3E48%3C/text%3E%3C/svg%3E">
+<script>try{if(sessionStorage.pt)document.documentElement.classList.add("pt-in")}catch(e){}</script>
+<style>
+@keyframes spin{to{transform:rotate(360deg)}}
+/* HERO + prova il tuo nome */
+.mh{padding:28px 0 120px}
+.mh h1{font-size:clamp(72px,11.6vw,186px);margin-top:56px}
+.mh h1>span{display:block}
+.mh h1 .r{text-align:right}
+.play{display:grid;grid-template-columns:380px 1fr;gap:50px;margin-top:80px;align-items:start}
+.ctl{display:grid;gap:30px;position:sticky;top:40px}
+.ctl label.mono{display:block;margin-bottom:10px;opacity:.7}
+.nin{width:100%;font:900 40px/1.1 "Mona";font-stretch:112%;letter-spacing:-.03em;color:var(--fg);background:none;border:0;border-bottom:2.5px solid var(--fg);padding:6px 0 10px;outline:0;caret-color:var(--or)}
+.nin::placeholder{color:color-mix(in srgb,var(--fg),transparent 70%)}
+.nin:focus{border-color:var(--or)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid color-mix(in srgb,var(--fg),transparent 70%);border-radius:99px;padding:10px 16px;font-weight:700;font-size:16px;transition:background .25s,color .25s,border-color .25s}
+.chips button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chips button:hover{border-color:var(--fg)}
+.chips .sw{display:inline-flex;align-items:center;gap:8px}
+.chips .sw i{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);box-shadow:0 0 0 1.5px rgba(13,14,18,.25)}
+.hint{font-size:15px;opacity:.65;max-width:320px}
+.stage{--pb:#0D0E12;--pf:#F6F1E7;--pc:#FF5A1F;display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:16px}
+.mk{position:relative;overflow:hidden;transition:background .5s,color .5s}
+.mk .tg{position:absolute;left:16px;bottom:14px;font:500 12px "Plex Mono";opacity:.55}
+.nmo{display:inline-block;white-space:nowrap;line-height:.9;max-width:none;align-self:flex-start;justify-self:center}
+.f-pieno .nmo{font-weight:900;font-stretch:125%;letter-spacing:-.045em}
+.f-stretto .nmo{font-weight:900;font-stretch:75%;text-transform:uppercase;letter-spacing:-.01em;line-height:.82}
+.f-sottile .nmo{font-weight:300;font-stretch:100%;letter-spacing:-.03em}
+.f-mono .nmo{font-family:"Plex Mono",monospace;font-weight:500;letter-spacing:-.04em}
+/* insegna */
+.sg{grid-column:1/-1;background:var(--pb);color:var(--pc);min-height:250px;display:grid;place-items:center;padding:46px 50px;
+ clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px))}
+.sg .nmo{text-shadow:0 0 28px color-mix(in srgb,var(--pc),transparent 55%)}
+.sg .sub{position:absolute;top:18px;left:0;right:0;display:flex;justify-content:space-between;padding:0 22px;font:500 12px "Plex Mono";color:var(--pf);opacity:.6}
+.sg .bolt{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--pf);opacity:.35}
+/* adesivo */
+.ad{background:var(--pf);color:var(--pb);aspect-ratio:1;display:grid;place-items:center;border-radius:18px}
+.ad .ring{position:relative;width:78%;aspect-ratio:1;border-radius:50%;background:var(--pc);color:var(--pb);display:grid;place-items:center;box-shadow:0 18px 30px rgba(13,14,18,.2)}
+.ad svg{position:absolute;inset:0;animation:spin 22s linear infinite}
+.ad .ini{font:900 clamp(60px,6vw,96px)/1 "Mona";font-stretch:125%;letter-spacing:-.06em}
+.f-stretto .ad .ini{font-stretch:75%}.f-sottile .ad .ini{font-weight:300}.f-mono .ad .ini{font-family:"Plex Mono"}
+/* sacchetto */
+.bag{display:grid;place-items:center;background:color-mix(in srgb,var(--pb),transparent 92%);border-radius:18px;padding:30px 20px 20px}
+.bag .b{width:74%;aspect-ratio:.82;background:var(--pc);color:var(--pb);position:relative;display:grid;place-items:center;padding:16% 10% 10%;border-radius:4px 4px 10px 10px;margin-top:14%;box-shadow:0 20px 30px rgba(13,14,18,.18)}
+.bag .b::before{content:"";position:absolute;left:30%;right:30%;top:-22%;height:22%;border:5px solid var(--pb);border-bottom:0;border-radius:40px 40px 0 0;opacity:.85}
+.bag .b .nmo{align-self:center}
+@media(max-width:1000px){.play{grid-template-columns:1fr}.ctl{position:static}}
+@media(max-width:600px){.stage{grid-template-columns:1fr}.sg{min-height:180px;padding:40px 24px}}
+
+/* S9 come nasce un segno */
+.seg{padding:0}
+.seg .pin{height:100svh;display:grid;align-items:center}
+.seg-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+.stp{position:relative;height:340px}
+.stp>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0}
+.stp .mono{opacity:.6}
+.stp h3{font-size:clamp(56px,7vw,112px);margin:14px 0 18px}
+.stp p{font-size:20px;max-width:420px;font-weight:500}
+.cv{position:relative;aspect-ratio:1.25;display:grid;place-items:center;border:1.5px solid color-mix(in srgb,var(--fg),transparent 82%);overflow:hidden}
+.cv .bgc{position:absolute;inset:0;background:var(--or);clip-path:circle(0% at 50% 50%)}
+.cv .gd{position:absolute;inset:0;pointer-events:none}
+.cv .gd i{position:absolute;background:color-mix(in srgb,var(--fg),transparent 80%)}
+.cv svg{position:relative;width:78%;overflow:visible;color:var(--pa)}
+.cv .wd{position:absolute;font:500 clamp(20px,2.4vw,32px) "Plex Mono";letter-spacing:.02em}
+.cv .ap{position:absolute;opacity:0}
+.cv .ap.a1{left:6%;top:8%;width:120px;height:120px;border-radius:50%;background:var(--bk);color:var(--or);display:grid;place-items:center}
+.cv .ap.a1 span{width:64%}
+.cv .ap.a2{right:6%;top:10%;width:62px;height:62px;border-radius:14px;background:var(--bk);color:var(--or);display:grid;place-items:center}
+.cv .ap.a2 span{width:74%}
+.cv .ap.a3{left:50%;bottom:7%;transform:translateX(-50%);background:rgba(13,14,18,.9);border-radius:99px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;color:var(--pa);font-weight:600;font-size:14px}
+.cv .ap.a3 .k{width:44px;color:var(--or)}
+.cv .ap.a3 b{background:var(--or);color:var(--bk);padding:8px 12px;border-radius:99px}
+@media(max-width:900px){.seg-g{grid-template-columns:1fr;gap:20px}.stp{height:210px}.stp h3{font-size:48px}.stp p{font-size:16px}.seg .pin{align-items:start;padding-top:40px}}
+
+/* il kit sul tavolo */
+.kit-h{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.kit-h h2{font-size:clamp(70px,10vw,160px)}
+.kit-h p{max-width:380px;font-size:19px;font-weight:500}
+.tav{position:relative;height:820px;margin-top:40px}
+.ob{position:absolute;--pb:#0D0E12;--pf:#F6F1E7;--pc:#FF5A1F}
+.ob .lb{display:block;font:500 12.5px "Plex Mono";margin-top:10px;opacity:.75}
+.ob .bd{box-shadow:0 24px 40px rgba(13,14,18,.22)}
+.o-sg{left:0;top:0;width:52%}
+.o-sg .bd{background:var(--pb);color:var(--pc);padding:44px 36px;display:grid;place-items:center;height:210px}
+.o-bv{left:58%;top:30px;width:340px}
+.o-bv .bd{position:relative;height:200px}
+.o-bv .c1,.o-bv .c2{position:absolute;width:300px;height:176px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.o-bv .c1{background:var(--pf);color:var(--pb);left:0;top:0;transform:rotate(-5deg);z-index:2;box-shadow:0 24px 40px rgba(13,14,18,.22)}
+.o-bv .c2{background:var(--pc);color:var(--pb);left:40px;top:26px;transform:rotate(4deg);display:grid;place-items:center;box-shadow:0 24px 40px rgba(13,14,18,.22)}
+.o-bv .c2 span{width:46%}
+.o-bv small{font:500 11.5px/1.5 "Plex Mono"}
+.o-ad{left:6%;top:330px;width:220px}
+.o-ad .bd{width:220px;height:220px;border-radius:50%;background:var(--pc);color:var(--pb);display:grid;place-items:center;position:relative}
+.o-ad svg{position:absolute;inset:8%;animation:spin 26s linear infinite}
+.o-ad .ini{font:900 84px/1 "Mona";font-stretch:125%;letter-spacing:-.06em}
+.o-tm{left:34%;top:360px;width:280px}
+.o-tm .bd{box-shadow:none;border:4px double var(--or);color:var(--or);padding:20px 22px;text-align:center;transform:rotate(-8deg);mix-blend-mode:multiply;opacity:.92}
+.o-tm .bd .nmo{margin:6px 0}
+.o-tm .bd small{font:500 12px "Plex Mono";display:block}
+.o-so{left:62%;top:320px;width:300px}
+.o-so .bd{background:var(--pf);color:var(--pb);padding:18px;border-radius:22px}
+.o-so .hd{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.o-so .av{width:64px;height:64px;border-radius:50%;background:var(--pc);display:grid;place-items:center;font:900 30px "Mona";font-stretch:125%;color:var(--pb);flex:none}
+.o-so .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.o-so .gr i{aspect-ratio:1;background:var(--pb)}
+.o-so .gr i:nth-child(3n+2){background:var(--pc)}.o-so .gr i:nth-child(4n){background:color-mix(in srgb,var(--pb),transparent 75%)}
+.o-mn{left:24%;top:620px;width:330px}
+.o-mn .bd{background:var(--pf);color:var(--pb);padding:22px 24px;font:500 13px/1.8 "Plex Mono"}
+.o-mn .bd div{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(13,14,18,.3)}
+.o-mn .bd .nmo{margin-bottom:10px}
+@media(max-width:1000px){.tav{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:30px 20px}.ob{position:static;width:auto!important}.o-sg{grid-column:1/-1}.o-bv .bd{height:220px}.o-bv .c1,.o-bv .c2{width:88%}.o-ad .bd{width:180px;height:180px}}
+@media(max-width:600px){.tav{grid-template-columns:1fr}}
+
+/* 48 ore in orizzontale */
+.oriz{padding:0;overflow:hidden}
+.oriz .pin{height:100svh;display:flex;flex-direction:column;justify-content:center;gap:50px}
+.trk{display:flex;gap:22px;padding-left:max(28px,(100vw - 1280px)/2);width:max-content;will-change:transform}
+.hc{width:min(500px,80vw);min-height:430px;display:flex;flex-direction:column;justify-content:space-between;padding:34px;background:var(--bk);color:var(--pa);flex:none;
+ clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,0 100%)}
+.hc .hh{font:900 120px/.8 "Mona";font-stretch:125%;letter-spacing:-.06em;color:var(--or)}
+.hc .hh small{font:500 15px "Plex Mono";letter-spacing:0;color:var(--pa);opacity:.7;margin-left:8px}
+.hc h3{font-size:58px;margin-bottom:14px}
+.hc p{font-size:18px;opacity:.85}
+.hc.l{background:var(--pa);color:var(--bk)}.hc.l .hh small{color:var(--bk)}
+.prog{height:4px;background:color-mix(in srgb,var(--fg),transparent 80%);width:min(1280px,100% - 56px);margin:0 auto;position:relative}
+.prog b{position:absolute;inset:0;background:var(--fg);transform-origin:0 50%;transform:scaleX(0)}
+@media(max-width:900px){.oriz .pin{height:auto;padding:120px 0}.trk{flex-direction:column;width:auto;padding:0 28px}.hc{width:auto;min-height:0;gap:30px}.prog{display:none}}
+
+/* lavoro */
+.show{display:grid;grid-template-columns:1fr 1.4fr;gap:50px;align-items:center}
+.show h2{font-size:clamp(70px,9vw,150px);margin:16px 0 24px}
+.show p{font-size:19px;max-width:440px}
+.show .fr{position:relative;aspect-ratio:16/11;background:#F25C9A;overflow:hidden;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.show .fr img{position:absolute;left:8%;top:10%;width:84%;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.show ul{list-style:none;display:flex;gap:8px;margin-top:26px}
+.show li{border:1.5px solid currentColor;border-radius:99px;padding:6px 13px;font:500 13px "Plex Mono"}
+@media(max-width:900px){.show{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main id="top">
+
+<section class="mh" data-l="pa"><div class="wrap">
+ <div class="top"><a href="index.html" class="lock" aria-label="Forty Eight, torna alla home"><span data-m></span><b>Forty<br>Eight</b></a><span class="mono crumb"><a href="index.html#servizi">Servizi</a><i>/</i><span>(02) Marchi</span></span></div>
+ <h1 class="t"><span>Prima ti</span><span><em>vedon<i>o</i>.</em></span><span class="r">Poi ti</span><span class="r">leggon<i>o</i>.</span></h1>
+
+ <div class="play" id="play">
+  <div class="ctl">
+   <div><label class="mono" for="nin">(01) Prova con il tuo nome</label><input class="nin" id="nin" maxlength="22" placeholder="Il tuo nome" value="Forno Aurora" autocomplete="off" spellcheck="false"></div>
+   <div><span class="mono" style="display:block;margin-bottom:10px;opacity:.7">(02) Carattere</span><div class="chips" id="fch"><button aria-pressed="true" data-f="pieno">Pieno</button><button aria-pressed="false" data-f="stretto">Stretto</button><button aria-pressed="false" data-f="sottile">Sottile</button><button aria-pressed="false" data-f="mono">Macchina</button></div></div>
+   <div><span class="mono" style="display:block;margin-bottom:10px;opacity:.7">(03) Colori</span><div class="chips" id="cch">
+    <button class="sw" aria-pressed="true" data-c="#0D0E12,#F6F1E7,#FF5A1F"><i style="--a:#0D0E12;--b:#FF5A1F"></i>Notte</button>
+    <button class="sw" aria-pressed="false" data-c="#0D0E12,#F6F1E7,#39A8FF"><i style="--a:#0D0E12;--b:#39A8FF"></i>Cielo</button>
+    <button class="sw" aria-pressed="false" data-c="#FF5A1F,#F6F1E7,#0D0E12"><i style="--a:#FF5A1F;--b:#0D0E12"></i>Fiamma</button>
+    <button class="sw" aria-pressed="false" data-c="#F6F1E7,#0D0E12,#0D0E12"><i style="--a:#F6F1E7;--b:#0D0E12"></i>Carta</button></div></div>
+   <p class="hint">È solo un assaggio. Il tuo marchio lo disegniamo da zero, a mano, per te.</p>
+  </div>
+  <div class="stage f-pieno" id="stage" aria-live="polite">
+   <div class="mk sg"><div class="sub"><span>dal 2026</span><span>Bologna</span></div><i class="bolt" style="left:12px;top:50%"></i><i class="bolt" style="right:12px;top:50%"></i><span class="nmo" data-fit="1"></span><span class="tg" style="color:var(--pf)">insegna</span></div>
+   <div class="mk ad"><div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ca" d="M100 100m-80 0a80 80 0 1 1 160 0a80 80 0 1 1-160 0"/></defs><text font-family="Plex Mono" font-weight="500" font-size="15" fill="currentColor"><textPath href="#ca" class="ring-t" textLength="500"></textPath></text></svg><span class="ini"></span></div><span class="tg">adesivo</span></div>
+   <div class="mk bag"><div class="b"><span class="nmo" data-fit="1"></span></div><span class="tg">sacchetto</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="seg" data-l="bk" id="segno"><div class="pin" id="pin"><div class="wrap">
+ <div class="lab mono">(01) Come nasce un segno — il nostro, per esempio</div>
+ <div class="seg-g">
+  <div class="stp" id="stp">
+   <div><span class="mono">ora 0</span><h3 class="t">Un'ide<i>a</i>.</h3><p>Lavoriamo in 48 ore. Il nome era già il segno: bastava disegnarlo.</p></div>
+   <div><span class="mono">ora 8</span><h3 class="t">Un tr<i>a</i>tto.</h3><p>Angolo per angolo, sulla griglia. Niente presi da internet.</p></div>
+   <div><span class="mono">ora 20</span><h3 class="t">Un pes<i>o</i>.</h3><p>Pieno e inclinato: deve sembrare che corra anche da fermo.</p></div>
+   <div><span class="mono">ora 32</span><h3 class="t">Un c<i>o</i>lore.</h3><p>Arancione, come le cose che devono farsi notare da lontano.</p></div>
+   <div><span class="mono">ora 48</span><h3 class="t">Ov<i>u</i>nque.</h3><p>Sul timbro, sull'icona del telefono, sul sito. Sempre lui.</p></div>
+  </div>
+  <div class="cv" id="cv">
+   <div class="bgc" id="bgc"></div>
+   <div class="gd" id="gd"><i style="left:0;right:0;top:22%;height:1px"></i><i style="left:0;right:0;top:50%;height:1px"></i><i style="left:0;right:0;top:78%;height:1px"></i><i style="top:0;bottom:0;left:24%;width:1px"></i><i style="top:0;bottom:0;left:50%;width:1px"></i><i style="top:0;bottom:0;left:76%;width:1px"></i></div>
+   <span class="wd" id="wd">quarantotto ore</span>
+   <svg viewBox="-36 -4 330 158" id="draw" aria-hidden="true"><g transform="skewX(-13) translate(22 0)" fill="currentColor" fill-opacity="0" stroke="currentColor" stroke-width="2" fill-rule="evenodd"><path d="M56 0H112V88H132V122H112V150H72V122H0V92Z M72 52V88H42Z"/><path d="M168 0H246L268 22V58L256 75L268 92V128L246 150H168L146 128V92L158 75L146 58V22Z M186 30H228V60H186Z M186 90H228V120H186Z"/></g></svg>
+   <div class="ap a1"><span data-m></span></div><div class="ap a2"><span data-m></span></div><div class="ap a3"><span class="k" data-m></span>Cosa facciamo<b>Parti adesso</b></div>
+  </div>
+ </div>
+</div></div></section>
+
+<section data-l="az" id="kit"><div class="wrap">
+ <div class="lab mono">(02) Cosa ti portiamo</div>
+ <div class="kit-h"><h2 class="t">Tutt<i>o</i> quell<i>o</i><br><em>che si vede.</em></h2><p>Non un logo e via: tutto quello su cui finisce il tuo nome. Qui sotto c'è il tuo, con il carattere e i colori che hai scelto.</p></div>
+ <div class="tav kitst f-pieno" id="tav">
+  <div class="ob o-sg" data-sp="-.12"><div class="bd"><span class="nmo" data-fit="1"></span></div><span class="lb">insegna e vetrina</span></div>
+  <div class="ob o-bv" data-sp=".18"><div class="bd"><div class="c1"><span class="nmo" data-fit="1"></span><small>Via dell'Indipendenza 1, Bologna<br>051 000 0000</small></div><div class="c2"><span data-m></span></div></div><span class="lb" style="margin-top:40px">biglietti da visita</span></div>
+  <div class="ob o-ad" data-sp=".28"><div class="bd"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cb" d="M100 100m-80 0a80 80 0 1 1 160 0a80 80 0 1 1-160 0"/></defs><text font-family="Plex Mono" font-weight="500" font-size="15" fill="currentColor"><textPath href="#cb" class="ring-t" textLength="500"></textPath></text></svg><span class="ini"></span></div><span class="lb">adesivi</span></div>
+  <div class="ob o-tm" data-sp="-.06"><div class="bd"><small>— pagato —</small><span class="nmo" data-fit="1"></span><small>grazie e a presto</small></div><span class="lb">timbro</span></div>
+  <div class="ob o-so" data-sp=".1"><div class="bd"><div class="hd"><span class="av ini"></span><span><b class="nmt"></b><br><small class="mono" style="opacity:.6">profilo social</small></span></div><div class="gr"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><span class="lb">profili social</span></div>
+  <div class="ob o-mn" data-sp="-.2"><div class="bd"><span class="nmo" data-fit="1"></span><div><span>Cosa facciamo</span><span>→</span></div><div><span>Orari</span><span>7–19</span></div><div><span>Dove siamo</span><span>Bologna</span></div></div><span class="lb">menu, listini, cartelli</span></div>
+ </div>
+</div></section>
+
+<section class="oriz" data-l="or" id="ore"><div class="pin" id="hpin">
+ <div class="wrap"><div class="lab mono" style="margin:0">(03) Le tue 48 ore</div></div>
+ <div class="trk" id="trk">
+  <article class="hc"><span class="hh">0<small>ore</small></span><div><h3 class="t">Ci racc<i>o</i>nti.</h3><p>Chi sei, chi entra da te, cosa ti piace e cosa non sopporti. Anche con un vocale.</p></div></article>
+  <article class="hc l"><span class="hh">8<small>ore</small></span><div><h3 class="t">Tre str<i>a</i>de.</h3><p>Ti mandiamo tre idee diverse sul telefono. Non trenta: tre, ragionate.</p></div></article>
+  <article class="hc"><span class="hh">20<small>ore</small></span><div><h3 class="t">Ne scegli <i>u</i>na.</h3><p>Ce lo dici anche solo con un pollice in su. Da lì in avanti si lavora su quella.</p></div></article>
+  <article class="hc l"><span class="hh">36<small>ore</small></span><div><h3 class="t">La rifini<i>a</i>mo.</h3><p>La proviamo sull'insegna, sul sacchetto, sul telefono. Sistemiamo finché regge ovunque.</p></div></article>
+  <article class="hc"><span class="hh">48<small>ore</small></span><div><h3 class="t">È tu<i>a</i>.</h3><p>Ricevi tutti i file, pronti per tipografia, insegnista e social. E una pagina che spiega come usarli.</p></div></article>
+ </div>
+ <div class="prog"><b id="hb"></b></div>
+</div></section>
+
+<section data-l="bk" id="lavori"><div class="wrap">
+ <div class="lab mono">(04) Un marchio già in giro</div>
+ <div class="show">
+  <div data-in><span class="mono">chef a domicilio</span><h2 class="t">D<i>a</i>|Tè</h2><p>Uno chef che cucina a casa tua. Volevamo un marchio che sembrasse una festa: lettere morbide, colori pieni, adesivi ovunque. Lo riconosci anche da lontano, anche di fretta.</p><ul><li>nome</li><li>marchio</li><li>colori</li><li>sito</li></ul></div>
+  <div class="fr" data-in><img src="img/dete.jpg" alt="Il marchio di Da|Tè sul suo sito" loading="lazy"></div>
+ </div>
+</div></section>
+
+<section data-l="pa" id="domande"><div class="wrap" style="max-width:980px">
+ <div class="lab mono">(05) Prima che ce lo chiedi</div>
+ <div class="acc">
+  <details><summary>Ho già un logo. Si può sistemare?</summary><p>Sì. Spesso basta pulirlo e dargli colori e caratteri giusti. Te lo diciamo onestamente se conviene rifarlo.</p></details>
+  <details><summary>Il nome lo trovate voi?</summary><p>Se serve, sì. Ti proponiamo pochi nomi, controllati: che si pronuncino bene, che non esistano già qui vicino, con l'indirizzo .it libero.</p></details>
+  <details><summary>Cosa ricevo, di preciso?</summary><p>Il marchio in tutte le versioni, i colori, i caratteri, e i file pronti per insegna, stampa e social. Più una pagina che spiega come usarli.</p></details>
+  <details><summary>E se non mi piace nessuna delle tre strade?</summary><p>Ne parliamo e ripartiamo. Ma di solito, se ci racconti bene chi sei, una delle tre è già tua.</p></details>
+ </div>
+</div></section>
+
+<section class="parti" data-l="or" id="parti"><div class="wrap">
+ <h2 class="t"><i>A</i>pri<i>a</i>m<i>o</i>?</h2>
+ <div class="k4" id="k4" data-serve="un marchio">
+  <div class="step on"><span class="mono">1 di 2</span><h3 class="w">Che attività hai?</h3><div class="opts" data-k="attività"><button>Negozio</button><button>Bar o ristorante</button><button>Forno o pasticceria</button><button>Salone</button><button>Studio</button><button>Altro</button></div></div>
+  <div class="step"><span class="mono">2 di 2</span><h3 class="w">Per quando?</h3><div class="opts" data-k="quando"><button>Prima possibile</button><button>Questo mese</button><button>Ci sto pensando</button></div></div>
+  <div class="step"><span class="mono">fatto</span><h3 class="w">Ci siamo.</h3><p class="sum" id="sum"></p><a class="btn mag" id="wa" href="#" target="_blank" rel="noopener"><span class="roll"><span>mandalo su WhatsApp</span><span>mandalo su WhatsApp</span></span><u>→</u></a><button class="ul mono" id="again">ricomincia</button></div>
+ </div>
+ <div class="dots" id="dots"></div>
+</div></section>
+
+<section data-l="bk" style="padding:0"><div class="wrap"><a class="next" href="gestionali.html"><span class="mono">Prossimo servizio · (03)</span><b>Gesti<i>o</i>nali <u>→</u></b></a></div></section>
+
+</main>
+<div id="spacer" aria-hidden="true"></div>
+
+<footer class="foot" id="foot"><div class="wrap">
+ <div class="ft">
+  <p class="mono">Fine della pagina. Inizio del tuo sito?</p>
+  <a class="fw" href="mailto:ciao@fortyeightstudio.it"><span>ciao@fortyeightstudio.it</span><u aria-hidden="true">→</u></a>
+ </div>
+ <div class="fg">
+  <div><span class="mono">scrivici</span><a href="#parti">WhatsApp</a><a href="mailto:ciao@fortyeightstudio.it">Email</a></div>
+  <div><span class="mono">servizi</span><a href="siti.html">Siti</a><a href="marchi.html">Marchi</a><a href="gestionali.html">Gestionali e app</a></div>
+  <div><span class="mono">dove</span><p>Bologna</p><p class="dim">e ovunque arrivi internet</p></div>
+  <div><span class="mono">orari</span><p>Lun–ven, 9–19</p><p class="dim"><i class="live"></i>il sito è sempre aperto</p></div>
+ </div>
+ <div class="mk" data-m></div>
+ <div class="bot mono"><span>© 2026 Forty Eight</span><a href="privacy.html">Privacy e cookie</a><button type="button" class="up" id="up">Torna su ↑</button></div>
+</div></footer>
+
+<nav class="dock" aria-label="Menu"><a href="index.html" class="k" data-m aria-label="Home"></a><a class="dl" href="siti.html"><span class="roll"><span>Siti</span><span>Siti</span></span></a><a class="dl" href="marchi.html" aria-current="page"><span class="roll"><span>Marchi</span><span>Marchi</span></span></a><a class="dl" href="gestionali.html"><span class="roll"><span>Gestionali e app</span><span>Gestionali e app</span></span></a><em id="clk">48:00:00</em><button class="mb" id="mb">Menu</button><a class="c" href="#parti">Parti adesso</a></nav>
+<div class="menu" id="menu"><button class="x" id="mx">chiudi</button><a href="index.html">Home</a><a href="siti.html">Siti</a><a href="marchi.html">Marchi</a><a href="gestionali.html">Gestionali e app</a><a href="#parti">Parti adesso</a></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/base.js"></script>
+<script>
+// entrata
+gsap.from(".mh h1>span",{yPercent:60,opacity:0,stagger:.09,duration:1,ease:"power4.out"});
+gsap.from(".stage>.mk",{y:60,opacity:0,stagger:.1,duration:.9,delay:.4,ease:"power3.out"});
+
+// prova il tuo nome: insegna, adesivo, sacchetto e tutto il kit si aggiornano insieme
+const nin=document.getElementById("nin"),stage=document.getElementById("stage"),tav=document.getElementById("tav");
+const fit=el=>{const box=el.parentElement,cs=getComputedStyle(box),w=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+ if(w<=0)return;el.style.fontSize="100px";const s=Math.min(150,100*w/el.offsetWidth*.96);el.style.fontSize=s+"px"};
+const paint=()=>{const v=nin.value.trim()||"Il tuo nome";
+ document.querySelectorAll(".nmo").forEach(e=>e.textContent=v);
+ document.querySelectorAll(".nmt").forEach(e=>e.textContent=v);
+ document.querySelectorAll(".ini").forEach(e=>e.textContent=v[0].toUpperCase());
+ document.querySelectorAll(".ring-t").forEach(e=>e.textContent=(v+" · ").repeat(3));
+ document.querySelectorAll("[data-fit]").forEach(fit)};
+nin.addEventListener("input",paint);
+const pick=(id,fn)=>document.querySelectorAll("#"+id+" button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#"+id+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));fn(b);paint()});
+pick("fch",b=>[stage,tav].forEach(s=>{s.className=s.className.replace(/f-\w+/,"f-"+b.dataset.f)}));
+pick("cch",b=>{const [pb,pf,pc]=b.dataset.c.split(",");[stage,...document.querySelectorAll(".ob")].forEach(s=>{s.style.setProperty("--pb",pb);s.style.setProperty("--pf",pf);s.style.setProperty("--pc",pc)})});
+document.fonts.ready.then(paint);addEventListener("resize",paint);paint();
+
+// S9 come nasce un segno: parola, tratto, peso, colore, ovunque
+const st=[...document.querySelectorAll("#stp>div")],paths=[...document.querySelectorAll("#draw path")],g=document.querySelector("#draw g");
+paths.forEach(p=>{const l=p.getTotalLength();p.style.strokeDasharray=l;p.style.strokeDashoffset=l});
+gsap.set(st[0],{opacity:1});let sc=-1;
+const tl=gsap.timeline({paused:true})
+ .to("#wd",{opacity:0,y:-30,duration:.6},0.8)
+ .to(paths,{strokeDashoffset:0,duration:1.4,ease:"none"},1)
+ .to(g,{attr:{"fill-opacity":1},duration:.8},2.5)
+ .to("#gd",{opacity:0,duration:.6},2.6)
+ .to("#bgc",{clipPath:"circle(75% at 50% 50%)",duration:1,ease:"power2.inOut"},3.4)
+ .to("#draw",{color:"#0D0E12",duration:.6},3.6)
+ .to("#draw",{scale:.72,duration:.8},4.4)
+ .to(".cv .ap",{opacity:1,y:0,stagger:.15,duration:.5},4.6)
+ .to({},{duration:.4});
+gsap.set(".cv .ap",{y:20});
+ScrollTrigger.create({trigger:"#pin",start:"top top",end:"+=300%",pin:true,scrub:.4,onUpdate:s=>{
+ tl.progress(s.progress);const i=Math.min(4,Math.floor(s.progress*5));
+ if(i!==sc){st.forEach((c,k)=>gsap.to(c,{opacity:k===i?1:0,y:k===i?0:(k<i?-30:30),duration:.45,overwrite:true}));sc=i}}});
+
+// il kit sul tavolo: ogni oggetto scorre a una velocità diversa
+if(matchMedia("(min-width:1001px)").matches)document.querySelectorAll(".ob").forEach(o=>gsap.fromTo(o,{y:()=>-o.dataset.sp*140},{y:()=>o.dataset.sp*140,rotate:o.dataset.sp*8,ease:"none",scrollTrigger:{trigger:"#tav",start:"top bottom",end:"bottom top",scrub:true}}));
+
+// 48 ore in orizzontale
+if(matchMedia("(min-width:901px)").matches){const trk=document.getElementById("trk");
+ gsap.to(trk,{x:()=>-(trk.scrollWidth-innerWidth+Math.max(28,(innerWidth-1280)/2)),ease:"none",scrollTrigger:{trigger:"#hpin",start:"top top",end:()=>"+="+trk.scrollWidth,pin:true,scrub:true,invalidateOnRefresh:true,onUpdate:s=>document.getElementById("hb").style.transform=`scaleX(${s.progress})`}})}
+</script>
+</body>
+</html>
