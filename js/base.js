@@ -77,3 +77,6 @@ lenis.on("scroll",({progress})=>R.style.setProperty("--sp",(progress||0).toFixed
 // torna su
 const up=document.getElementById("up");
 if(up)up.addEventListener("click",()=>{if(typeof lenis!=="undefined"&&lenis&&!RM)lenis.scrollTo(0,{duration:1.6});else scrollTo(0,0)});
+
+// le immagini che arrivano tardi spostano la pagina: si ricalcolano gli agganci allo scroll
+{let imgRef;const rf=()=>{clearTimeout(imgRef);imgRef=setTimeout(()=>ScrollTrigger.refresh(),120)};document.querySelectorAll("img").forEach(i=>{if(!i.complete)i.addEventListener("load",rf,{once:true})});addEventListener("load",rf)}

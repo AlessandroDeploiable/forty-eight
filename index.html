@@ -55,13 +55,14 @@
 .tagk{background:var(--bk);color:var(--pa);padding:12px 18px;font-weight:900;font-stretch:125%;letter-spacing:-.03em;font-size:22px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
 .tagk.a{background:var(--az);color:var(--bk)}
 /* posti liberi attorno alle righe del titolo: A a destra di «Il tuo», B a sinistra di «online in», C a destra di «48 ore.» */
-.tagk.p{background:var(--pa);color:var(--bk);display:flex;align-items:center;gap:10px}
-.tagk.p [data-m]{width:54px;flex:none}
-.q48{right:0;top:calc(.14*var(--f));rotate:5deg}
-.lun{right:calc(3.3*var(--f));top:calc(1.85*var(--f));rotate:-6deg}
-.mer{left:calc(3.05*var(--f));top:calc(2.72*var(--f));rotate:4deg}
-@media(max-width:1023px){.tagk{font-size:18px}.tagk.p [data-m]{width:44px}}
-@media(max-width:699px){.tagk{position:relative;width:max-content;font-size:16px;inset:auto}.tagk.a,.tagk.mer{display:block}
+.tagk.p{background:var(--pa);color:var(--bk);display:flex;align-items:center;gap:.5em}
+.tagk.p [data-m]{width:3.3em;flex:none}
+@media(min-width:700px){.hero .tagk{--k:max(18px,calc(.16*var(--f)));font-size:var(--k);padding:.42em .7em;clip-path:polygon(0 0,calc(100% - .5em) 0,100% .5em,100% 100%,.5em 100%,0 calc(100% - .5em))}
+ .hero .tagk.p{--k:max(19px,calc(.2*var(--f)));padding:.5em .75em}
+ .q48{right:0;top:calc(.12*var(--f));rotate:5deg}
+ .lun{right:calc(3.32*var(--f));top:calc(1.86*var(--f));rotate:-6deg}
+ .mer{left:calc(3.08*var(--f));top:calc(2.66*var(--f));rotate:4deg}}
+@media(max-width:699px){.tagk{position:relative;width:max-content;font-size:17px;inset:auto}.tagk.a,.tagk.mer{display:block}.tagk.p [data-m]{width:50px}
  .q48{margin-top:26px;rotate:-3deg}.lun{margin:10px 0 0 16%;rotate:3deg}.mer{margin:10px 0 0 4%;rotate:-2deg}}
 
 /* T2 discorso */
@@ -173,8 +174,8 @@
 <section data-l="pa" id="lavori"><div class="wrap">
  <div class="lab mono">(03) Lavori — botteghe vere, a Bologna</div>
  <div class="cases">
-  <article class="case" style="--cb:#0D0E12;--cf:#F6F1E7"><div><span class="mono">chef a domicilio</span><h3 class="t">D<i>a</i>|Tè</h3><p>Uno chef che cucina a casa tua. Volevamo che sembrasse una festa, non un ristorante: colori forti, adesivi, prenotazione in due tocchi.</p><ul><li>marchio</li><li>sito</li><li>gestionale</li></ul></div><div class="shots"><img class="d" src="img/dete.jpg" alt="Il sito di Da|Tè da computer" loading="lazy"><img class="p" src="img/dete-m.jpg" alt="Il sito di Da|Tè da telefono" loading="lazy"></div></article>
-  <article class="case" style="--cb:#FF5A1F;--cf:#0D0E12"><div><span class="mono">gioielleria</span><h3 class="t">Serr<i>a</i>zanetti</h3><p>Gioielli e argenti in via degli Orefici. Qui serviva il contrario della fretta: silenzio, foto grandi, nessun effetto di troppo.</p><ul><li>sito</li><li>foto</li></ul></div><div class="shots"><img class="d" src="img/serrazanetti.jpg" alt="Il sito della gioielleria Serrazanetti da computer" loading="lazy"><img class="p" src="img/serrazanetti-m.jpg" alt="Il sito della gioielleria Serrazanetti da telefono" loading="lazy"></div></article>
+  <article class="case" style="--cb:#0D0E12;--cf:#F6F1E7"><div><span class="mono">chef a domicilio</span><h3 class="t">D<i>a</i>|Tè</h3><p>Uno chef che cucina a casa tua. Volevamo che sembrasse una festa, non un ristorante: colori forti, adesivi, prenotazione in due tocchi.</p><ul><li>marchio</li><li>sito</li><li>gestionale</li></ul></div><div class="shots"><img class="d" src="img/dete.jpg" alt="Il sito di Da|Tè da computer" loading="lazy" width="1440" height="900"><img class="p" src="img/dete-m.jpg" alt="Il sito di Da|Tè da telefono" loading="lazy" width="780" height="1688"></div></article>
+  <article class="case" style="--cb:#FF5A1F;--cf:#0D0E12"><div><span class="mono">gioielleria</span><h3 class="t">Serr<i>a</i>zanetti</h3><p>Gioielli e argenti in via degli Orefici. Qui serviva il contrario della fretta: silenzio, foto grandi, nessun effetto di troppo.</p><ul><li>sito</li><li>foto</li></ul></div><div class="shots"><img class="d" src="img/serrazanetti.jpg" alt="Il sito della gioielleria Serrazanetti da computer" loading="lazy" width="1440" height="900"><img class="p" src="img/serrazanetti-m.jpg" alt="Il sito della gioielleria Serrazanetti da telefono" loading="lazy" width="780" height="1688"></div></article>
  </div>
 </div></section>
 

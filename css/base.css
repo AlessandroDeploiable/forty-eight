@@ -135,3 +135,5 @@ html.pt-in body::before{content:"";position:fixed;inset:0;z-index:149;background
 .pt .in{display:grid;justify-items:center;gap:22px}
 .pt .k{width:min(38vw,300px)}
 .pt .mono{font-size:15px}
+
+img{height:auto}
