@@ -55,18 +55,14 @@
 .tagk{background:var(--bk);color:var(--pa);padding:12px 18px;font-weight:900;font-stretch:125%;letter-spacing:-.03em;font-size:22px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
 .tagk.a{background:var(--az);color:var(--bk)}
 /* posti liberi attorno alle righe del titolo: A a destra di «Il tuo», B a sinistra di «online in», C a destra di «48 ore.» */
-.rcw{right:0;top:calc(-.2*var(--f));rotate:7deg}
-.stamp{left:calc(3*var(--f));top:calc(2.5*var(--f))}
+.tagk.p{background:var(--pa);color:var(--bk);display:flex;align-items:center;gap:10px}
+.tagk.p [data-m]{width:54px;flex:none}
+.q48{right:0;top:calc(.14*var(--f));rotate:5deg}
 .lun{right:calc(3.3*var(--f));top:calc(1.85*var(--f));rotate:-6deg}
-.mer{left:calc(3*var(--f) + 182px);top:calc(2.5*var(--f) + 58px);rotate:4deg}
-@media(max-width:1279px){.rcw{scale:.82;transform-origin:100% 0}}
-@media(max-width:1023px){.float.rcw{display:none}.tagk{font-size:18px}
- .lun{right:0;top:calc(.12*var(--f));rotate:-5deg}
- .mer{left:auto;right:calc(3.3*var(--f));top:calc(1.85*var(--f))}
- .stamp{width:130px;height:130px}.stamp .c{inset:29px}}
-@media(max-width:699px){.stamp{width:84px;height:84px;top:calc(2.52*var(--f))}.stamp .c{inset:19px}.stamp text{font-size:15px}
- .tagk{position:relative;display:block;width:max-content;font-size:16px;inset:auto}
- .lun{margin-top:26px;rotate:-3deg}.mer{margin:10px 0 0 16%;rotate:3deg}}
+.mer{left:calc(3.05*var(--f));top:calc(2.72*var(--f));rotate:4deg}
+@media(max-width:1023px){.tagk{font-size:18px}.tagk.p [data-m]{width:44px}}
+@media(max-width:699px){.tagk{position:relative;width:max-content;font-size:16px;inset:auto}.tagk.a,.tagk.mer{display:block}
+ .q48{margin-top:26px;rotate:-3deg}.lun{margin:10px 0 0 16%;rotate:3deg}.mer{margin:10px 0 0 4%;rotate:-2deg}}
 
 /* T2 discorso */
 .man{font-size:clamp(38px,6vw,94px);line-height:1;max-width:1200px}
@@ -93,7 +89,8 @@
 .cases{display:grid;gap:30px}
 .case{position:sticky;top:90px;display:grid;grid-template-columns:.85fr 1.6fr;gap:40px;align-items:center;padding:34px;min-height:560px;background:var(--cb);color:var(--cf);transform-origin:50% 0;
  clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,34px 100%,0 calc(100% - 34px))}
-.case h3{font-size:clamp(56px,7vw,110px);margin:16px 0 20px}
+.case>div:first-child{container-type:inline-size}
+.case h3{font-size:clamp(30px,18.4cqi,110px);margin:16px 0 20px}
 .case ul{list-style:none;display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
 .case li{border:1.5px solid currentColor;border-radius:99px;padding:6px 13px;font:500 13px "Plex Mono",monospace}
 .shots{position:relative}
@@ -104,7 +101,7 @@
 .shots .p{position:absolute;right:-14px;bottom:-30px;width:22%;border-radius:18px;border:5px solid var(--bk);box-shadow:0 24px 40px rgba(13,14,18,.4)}
 @media(max-width:900px){.case{position:relative;top:0;grid-template-columns:1fr;min-height:0}.shots .p{right:0}}
 .case>*{min-width:0}
-@media(max-width:600px){.case{padding:24px 20px}.case h3{font-size:clamp(38px,12.5vw,64px)}}
+@media(max-width:600px){.case{padding:24px 20px}}
 
 /* S9 le 48 ore */
 .ore{padding:0}
@@ -150,10 +147,9 @@
   <span><span class="rot" id="rot"><b class="on">neg<i>o</i>zio</b><b>b<i>a</i>r</b><b>f<i>o</i>rno</b><b>sal<i>o</i>ne</b><b>rist<i>o</i>rante</b><b>studi<i>o</i></b></span></span>
   <span class="r">online in</span>
   <span>48 <i>o</i>re.</span>
-  <span class="float rcw"><span class="rc" style="display:block"><span class="k" data-m style="display:block"></span><span class="l"><span>Sito vetrina</span><span>1</span></span><span class="l"><span>Consegna</span><span>48 h</span></span><hr><span class="l"><span>Pronto in</span></span><span class="tot" style="display:block">48 ore</span></span></span>
-  <span class="float stamp"><svg class="ring" viewBox="0 0 176 176" aria-hidden="true"><defs><path id="cp" d="M88 88m-72 0a72 72 0 1 1 144 0a72 72 0 1 1-144 0"/></defs><circle cx="88" cy="88" r="87" fill="#F6F1E7"/><text font-family="Plex Mono" font-weight="500" font-size="13.4" fill="#0D0E12"><textPath href="#cp" textLength="446">online in 48 ore · online in 48 ore · online in 48 ore · </textPath></text></svg><span class="c"><span data-m></span></span></span>
-  <span class="float tagk a lun">Lunedì ci sentiamo</span>
-  <span class="float tagk mer">Mercoledì sei online</span>
+  <span class="float tagk p q48"><span data-m></span>ore, non settimane</span>
+  <span class="float tagk a lun">Oggi ci sentiamo</span>
+  <span class="float tagk mer">Tra 48 ore sei online</span>
  </h1>
  <div class="sub"><p class="lead">Siti, marchi, gestionali e app per botteghe, bar, studi e negozi. Fatti bene, in due giorni, da persone che rispondono al telefono.</p>
   <div class="cta"><a href="#parti" class="btn mag"><span class="roll"><span>parti adesso</span><span>parti adesso</span></span><u>→</u></a><a href="#lavori" class="ul">guarda i lavori</a></div></div>
