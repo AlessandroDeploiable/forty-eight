@@ -158,3 +158,6 @@ img{height:auto}
 .tc{display:inline-flex;align-items:center;border:1.5px solid currentColor;border-radius:99px;padding:14px 22px;font-weight:700;font-size:17px;transition:background .2s,color .2s}
 .tc:hover{background:var(--bk);color:var(--pa);border-color:var(--bk)}
 @media(max-width:600px){.chi .two{grid-template-columns:1fr}.chi .acts{flex-direction:column;align-items:stretch}.chi .acts .btn,.chi .acts .tc{justify-content:center}}
+
+/* niente pagina che scivola di lato su iPhone */
+body{overflow-x:clip}main,section,footer,#spacer{overflow-x:clip;max-width:100vw}
