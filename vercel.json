@@ -1,6 +1,9 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "headers": [
+    { "source": "/risorse(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }, { "key": "Referrer-Policy", "value": "no-referrer" }, { "key": "Cache-Control", "value": "no-cache" } ] }
+  ],
   "redirects": [
     { "source": "/index", "destination": "/", "permanent": true },
     { "source": "/", "has": [{ "type": "host", "value": "www.fortyeightstudio.it" }], "destination": "https://fortyeightstudio.it/", "permanent": true },
