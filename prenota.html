@@ -90,7 +90,7 @@
     <div class="acts"><button class="btn mag" type="submit"><span class="roll"><span>prenota la call</span><span>prenota la call</span></span><u>→</u></button></div>
     <p class="err mono" id="cerr" role="alert"></p>
    </form>
-   <div class="ok" id="ok" hidden><h2>Fatto.</h2><p style="margin-top:14px">Ci sentiamo <b id="okq"></b>. Ti chiamiamo noi al numero che ci hai lasciato; se ci hai dato un’email, ti scriviamo lì per metterci d’accordo.</p><p class="mono" style="font-size:13px;opacity:.6;margin-top:18px">Contrattempo? Scrivici a ciao@fortyeightstudio.it e la spostiamo.</p></div>
+   <div class="ok" id="ok" hidden><h2>Fatto.</h2><p style="margin-top:14px">Ci sentiamo <b id="okq"></b>. Ti chiamiamo noi al numero che ci hai lasciato; se ci hai dato un’email, ti scriviamo lì per metterci d’accordo.</p><p class="mono" style="font-size:13px;opacity:.6;margin-top:18px">Contrattempo? Scrivici a info.fortyeightstudio@gmail.com e la spostiamo.</p></div>
   </div>
  </div>
 </div></section>
@@ -100,10 +100,10 @@
 <footer class="foot" id="foot"><div class="wrap">
  <div class="ft">
   <p class="mono">Fine della pagina. Inizio del tuo sito?</p>
-  <a class="fw" href="mailto:ciao@fortyeightstudio.it"><span>ciao@fortyeightstudio.it</span><u aria-hidden="true">→</u></a>
+  <a class="fw" href="mailto:info.fortyeightstudio@gmail.com"><span>info.fortyeightstudio@gmail.com</span><u aria-hidden="true">→</u></a>
  </div>
  <div class="fg">
-  <div><span class="mono">scrivici</span><a href="/prenota">Prenota una call</a><a href="mailto:ciao@fortyeightstudio.it">Email</a></div>
+  <div><span class="mono">scrivici</span><a href="/prenota">Prenota una call</a><a href="mailto:info.fortyeightstudio@gmail.com">Email</a></div>
   <div><span class="mono">servizi</span><a href="/siti">Siti</a><a href="/marchi">Marchi</a><a href="/gestionali">Gestionali e app</a></div>
   <div><span class="mono">dove</span><p>Bologna</p><p class="dim">e ovunque arrivi internet</p></div>
   <div><span class="mono">orari</span><p>Lun–ven, 9–19</p><p class="dim"><i class="live"></i>il sito è sempre aperto</p></div>
@@ -194,7 +194,7 @@ cf.onsubmit=async e=>{e.preventDefault();const err=$("cerr");err.textContent="";
   ["p1","orari"].forEach(id=>$(id).hidden=true);cf.hidden=true;$("ok").hidden=false;
   document.querySelector(".cal").style.pointerEvents="none";document.querySelector(".cal").style.opacity=".35";
   $("ok").scrollIntoView({behavior:"smooth",block:"center"})}
- catch(x){err.textContent=x==="preso"?"Quell'orario l'ha appena preso qualcun altro. Scegline un altro.":"Non è partita. Riprova tra un attimo, o scrivici a ciao@fortyeightstudio.it."}
+ catch(x){err.textContent=x==="preso"?"Quell'orario l'ha appena preso qualcun altro. Scegline un altro.":"Non è partita. Riprova tra un attimo, o scrivici a info.fortyeightstudio@gmail.com."}
  finally{btn.disabled=false}};
 
 cal();occupati().then(()=>{cal();orari()});

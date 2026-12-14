@@ -68,7 +68,7 @@ if(k4){const steps=[...k4.querySelectorAll(".step")],q=steps.length-1,dots=docum
     if(!r||r.status===404||r.status===405)r=await fetch(SB.url+"/rest/v1/richieste",{method:"POST",headers:{apikey:SB.key,Authorization:"Bearer "+SB.key,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(d)});
     if(!r.ok)throw 0}
    keep();document.getElementById("nm").textContent=nome.split(" ")[0];go(q)}
-  catch(_){err.textContent="Non è partita. Riprova tra un attimo, o scrivici a ciao@fortyeightstudio.it."}
+  catch(_){err.textContent="Non è partita. Riprova tra un attimo, o scrivici a info.fortyeightstudio@gmail.com."}
   finally{btn.disabled=false}};
  document.getElementById("again").onclick=()=>{chi.reset();err.textContent="";go(0)}}
 
