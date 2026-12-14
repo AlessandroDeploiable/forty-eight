@@ -3,6 +3,7 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/index", "destination": "/", "permanent": true },
+    { "source": "/", "has": [{ "type": "host", "value": "www.fortyeightstudio.it" }], "destination": "https://fortyeightstudio.it/", "permanent": true },
     { "source": "/:path*", "has": [{ "type": "host", "value": "www.fortyeightstudio.it" }], "destination": "https://fortyeightstudio.it/:path*", "permanent": true }
   ]
 }
