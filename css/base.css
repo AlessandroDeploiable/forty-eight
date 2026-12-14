@@ -42,8 +42,8 @@ a:hover .roll>span,.btn:hover .roll>span{transform:translateY(-100%)}
 /* K4 parti */
 .parti{text-align:center;padding-bottom:180px}
 .parti h2{font-size:clamp(58px,18vw,290px)}
-.k4{max-width:860px;margin:60px auto 0;position:relative;min-height:330px}
-.step{position:absolute;inset:0;display:grid;align-content:start;justify-items:center;gap:26px;opacity:0;visibility:hidden}
+.k4{max-width:860px;margin:60px auto 0;position:relative;min-height:240px}
+.step{position:absolute;top:0;left:0;width:100%;padding-bottom:8px;display:grid;align-content:start;justify-items:center;gap:26px;opacity:0;visibility:hidden}
 .step.on{opacity:1;visibility:visible}
 .step h3{font-size:clamp(30px,4vw,52px)}
 .opts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -53,6 +53,16 @@ a:hover .roll>span,.btn:hover .roll>span{transform:translateY(-100%)}
 .dots i{width:28px;height:5px;background:currentColor;opacity:.25;transform:skewX(-13deg)}
 .dots i.on{opacity:1}
 .sum{font-size:20px;max-width:560px}
+.chi{display:grid;gap:18px;width:min(520px,100%);justify-items:center}
+.chi label{display:grid;gap:6px;width:100%;text-align:left}
+.chi label .mono{font-size:12px;opacity:.6}
+.chi input{font:inherit;font-size:20px;font-weight:600;color:inherit;background:transparent;border:0;border-bottom:1.5px solid currentColor;padding:8px 0;border-radius:0;outline:0}
+.chi input:focus{border-bottom-width:3px;padding-bottom:6.5px}
+.chi .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.chi .btn[disabled]{opacity:.5;pointer-events:none}
+.chi .err{min-height:1em;font-size:13px;margin:-6px 0 0}
+.chi .alt{font-size:13px;opacity:.75}
+.chi .alt a,.chi .alt button{text-decoration:underline;text-underline-offset:3px;font:inherit;color:inherit}
 
 /* F1 footer che si scopre */
 .foot{position:fixed;z-index:1;left:0;right:0;bottom:0;background:var(--bk);color:var(--pa);padding:64px 0 108px}

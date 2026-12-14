@@ -35,20 +35,36 @@ if(HOVER)document.querySelectorAll(".mag").forEach(b=>{
  b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.4})});
  b.addEventListener("pointerleave",()=>gsap.to(b,{x:0,y:0,duration:.7,ease:"elastic.out(1,.4)"}))});
 
-// K4 una domanda alla volta, poi WhatsApp (data-serve salta la domanda «cosa ti serve»)
+// K4 una domanda alla volta, poi nome e contatto: la richiesta va su Supabase (data-serve salta «cosa ti serve»)
+const SB={url:"https://mcnkngiumvcdpnplyeoj.supabase.co",key:"sb_publishable_lLT3fnWcZe8Wm-dkQVL1Hg_ZAlwMc7q"}; // progetto Supabase Forty Eight: URL e chiave pubblica (anon)
 const k4=document.getElementById("k4");
 if(k4){const steps=[...k4.querySelectorAll(".step")],q=steps.length-1,dots=document.getElementById("dots"),ans={};let si=0;
  if(k4.dataset.serve)ans.serve=k4.dataset.serve;
  dots.innerHTML="<i></i>".repeat(q);const di=[...dots.children];di[0].classList.add("on");
+ const fitH=(el,t)=>gsap.to(k4,{height:el.offsetHeight,duration:t,ease:"power2.out"});fitH(steps[0],0);new ResizeObserver(()=>fitH(steps[si],.2)).observe(k4);steps.forEach(st=>new ResizeObserver(()=>st===steps[si]&&fitH(st,.2)).observe(st));
  const go=n=>{const a=steps[si],b=steps[n];gsap.to(a,{opacity:0,y:-20,duration:.3,onComplete:()=>{a.classList.remove("on");gsap.set(a,{y:0})}});
-  b.classList.add("on");gsap.fromTo(b,{opacity:0,y:24},{opacity:1,y:0,duration:.45,delay:.2});si=n;di.forEach((d,i)=>d.classList.toggle("on",i<=Math.min(n,q-1)));
-  setTimeout(()=>{const f=b.querySelector("button,a");f&&f.focus({preventScroll:true})},500)};
+  b.classList.add("on");fitH(b,.45);gsap.fromTo(b,{opacity:0,y:24},{opacity:1,y:0,duration:.45,delay:.2});si=n;di.forEach((d,i)=>d.classList.toggle("on",i<=Math.min(n,q-1)));
+  setTimeout(()=>{const f=b.querySelector("input,button,a");f&&f.focus({preventScroll:true})},500)};
+ const chi=document.getElementById("chi"),err=document.getElementById("err");
  k4.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{ans[b.parentNode.dataset.k]=b.textContent;
-  if(si<q-1)return go(si+1);
+  if(si<q-2)return go(si+1);
   const t=`Ciao Forty Eight! Ho questa attività: ${ans["attività"].toLowerCase()}. Mi serve: ${ans.serve.toLowerCase()}. Per quando: ${ans.quando.toLowerCase()}.`;
   document.getElementById("sum").textContent="«"+t+"»";
-  document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent(t);go(q)});
- document.getElementById("again").onclick=()=>go(0)}
+  document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent(t);go(q-1)});
+ chi.onsubmit=async e=>{e.preventDefault();err.textContent="";
+  const f=new FormData(chi),nome=f.get("nome").trim(),contatto=f.get("contatto").trim();
+  if(!nome)return err.textContent="Ci manca il tuo nome.";
+  if(contatto.length<6)return err.textContent="Lasciaci un telefono o un'email.";
+  const btn=chi.querySelector("[type=submit]");btn.disabled=true;
+  try{if(!f.get("sito")){
+    if(!SB.url)throw 0;
+    const r=await fetch(SB.url+"/rest/v1/richieste",{method:"POST",headers:{apikey:SB.key,Authorization:"Bearer "+SB.key,"Content-Type":"application/json",Prefer:"return=minimal"},
+     body:JSON.stringify({nome,contatto,attivita:ans["attività"],serve:ans.serve,quando:ans.quando,pagina:location.pathname.split("/").pop()||"index.html"})});
+    if(!r.ok)throw 0}
+   document.getElementById("nm").textContent=nome.split(" ")[0];go(q)}
+  catch(_){err.textContent="Non è partita. Riprova, o scrivici su WhatsApp."}
+  finally{btn.disabled=false}};
+ document.getElementById("again").onclick=()=>{chi.reset();err.textContent="";go(0)}}
 
 // D1 orologio nel dock: conto alla rovescia dimostrativo
 const clk=document.getElementById("clk");
