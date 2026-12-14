@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prenota una call · Forty Eight</title>
+<meta name="description" content="Mezz'ora al telefono con Forty Eight. Scegli giorno e ora: lunedì–venerdì, 10–12 e 16–18.">
+<meta name="theme-color" content="#0D0E12">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Forty Eight">
+<meta property="og:title" content="Prenota una call · Forty Eight">
+<meta property="og:description" content="Mezz'ora al telefono con Forty Eight. Scegli giorno e ora.">
+<meta property="og:image" content="https://fortyeightstudio.it/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://fortyeightstudio.it/prenota">
+<link rel="stylesheet" href="css/base.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230D0E12%27/%3E%3Ctext x=%2732%27 y=%2743%27 text-anchor=%27middle%27 font-family=%27Arial Black,Arial%27 font-weight=%27900%27 font-style=%27italic%27 font-size=%2730%27 fill=%27%23FF5A1F%27%3E48%3C/text%3E%3C/svg%3E">
+<script>try{if(sessionStorage.pt)document.documentElement.classList.add("pt-in")}catch(e){}</script>
+<style>
+.pr{padding:40px 0 150px}
+.pr h1{font-size:clamp(60px,11vw,180px);margin:110px 0 34px}
+.pr .lead{max-width:560px}
+.bk-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;margin-top:80px;align-items:start}
+/* calendario: carta scura con l'angolo tagliato */
+.cal{background:var(--bk);color:var(--pa);padding:28px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.cal .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.cal .hd b{font-weight:900;font-stretch:112%;font-size:26px;letter-spacing:-.02em;text-transform:capitalize}
+.cal .hd button{width:44px;height:44px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--pa),transparent 70%);color:inherit;font-size:18px;transition:background .2s,color .2s}
+.cal .hd button:hover:not([disabled]){background:var(--or);color:var(--bk);border-color:var(--or)}
+.cal .hd button[disabled]{opacity:.2}
+.gd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.gd .w{font:500 12px "Plex Mono";opacity:.5;text-align:center;padding-bottom:6px}
+.day{aspect-ratio:1;border-radius:12px;font-weight:800;font-size:18px;color:inherit;border:1.5px solid color-mix(in srgb,var(--pa),transparent 78%);transition:background .2s,color .2s,border-color .2s}
+.day:hover:not([disabled]){border-color:var(--or)}
+.day[disabled]{border-color:transparent;opacity:.22}
+.day.oggi{box-shadow:inset 0 -3px 0 var(--az)}
+.day.on{background:var(--or);color:var(--bk);border-color:var(--or)}
+.cal .lg{display:flex;gap:18px;margin-top:20px;font:500 12px "Plex Mono";opacity:.6;flex-wrap:wrap}
+.cal .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* orari e dati */
+.pn{border:1.5px solid color-mix(in srgb,var(--fg),transparent 75%);padding:28px;min-height:100%;display:grid;align-content:start;gap:26px}
+.pn h2{font-weight:900;font-stretch:112%;letter-spacing:-.03em;font-size:clamp(26px,2.6vw,36px);line-height:1}
+.pn .vuoto{opacity:.6;font-size:17px}
+.fs{display:grid;gap:10px}
+.fs .mono{font-size:12px;opacity:.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 16px "Plex Mono";border:1.5px solid currentColor;border-radius:99px;padding:10px 18px;color:inherit;transition:background .2s,color .2s}
+.chip:hover:not([disabled]){background:var(--bk);color:var(--pa);border-color:var(--bk)}
+.chip.on{background:var(--or);border-color:var(--or);color:var(--bk)}
+.chip[disabled]{opacity:.3;text-decoration:line-through}
+.tk{display:flex;justify-content:space-between;gap:14px;align-items:baseline;border-top:1.5px dashed currentColor;border-bottom:1.5px dashed currentColor;padding:14px 0;font-weight:800;font-size:19px}
+.tk .mono{font-weight:500;font-size:13px;opacity:.7;white-space:nowrap}
+.pn .chi{justify-items:stretch;width:100%}
+.pn .chi .acts{justify-content:flex-start}
+.ok h2{font-size:clamp(40px,5vw,72px)}
+.ok p{font-size:19px;max-width:460px}
+[hidden]{display:none!important}
+@media(max-width:900px){.pn{min-height:0}.bk-g{grid-template-columns:1fr;margin-top:56px}.pr h1{margin-top:80px}}
+@media(max-width:600px){.cal,.pn{padding:20px}.cal .hd b{font-size:21px}.cal .hd button{width:38px;height:38px}.gd{gap:4px}.day{font-size:16px;border-radius:10px}.chip{font-size:15px;padding:10px 14px}}
+</style>
+</head>
+<body>
+<main id="top">
+<section class="pr" data-l="pa"><div class="wrap">
+ <div class="top"><a href="/" class="lock" aria-label="Forty Eight, torna alla home"><span data-m></span><b>Forty<br>Eight</b></a><span class="mono crumb"><a href="/">Home</a><i>/</i><span>Prenota una call</span></span></div>
+ <h1 class="t"><span>Mezz’ora,</span><br><span><em>al telef<i>o</i>no.</em></span></h1>
+ <p class="lead">Scegli giorno e ora. Ci racconti cosa fai, noi ti diciamo come lo faremmo e quanto costa. Se poi non se ne fa niente, va bene lo stesso.</p>
+
+ <div class="bk-g" id="bk">
+  <div class="cal" data-in>
+   <div class="hd"><button type="button" id="pv" aria-label="Mese prima">←</button><b id="mese"></b><button type="button" id="nx" aria-label="Mese dopo">→</button></div>
+   <div class="gd" id="gd" role="grid" aria-label="Giorni disponibili"></div>
+   <p class="lg"><span><i style="background:var(--or)"></i>scelto</span><span><i style="box-shadow:inset 0 -3px 0 var(--az)"></i>oggi</span><span>lun–ven · 10–12 e 16–18</span></p>
+  </div>
+
+  <div class="pn" data-in>
+   <div id="p1"><h2 id="dt">Prima il giorno.</h2><p class="vuoto" id="hint" style="margin-top:12px">Tocca un giorno libero nel calendario: qui compaiono gli orari.</p></div>
+   <div id="orari" hidden>
+    <div class="fs"><span class="mono">mattina</span><div class="chips" id="am"></div></div>
+    <div class="fs" style="margin-top:18px"><span class="mono">pomeriggio</span><div class="chips" id="pm"></div></div>
+   </div>
+   <form class="chi" id="cf" novalidate hidden>
+    <div class="tk"><span id="tkd"></span><span class="mono">30 minuti</span></div>
+    <div class="two"><label><span class="mono">nome</span><input name="nome" autocomplete="name" required maxlength="80"></label>
+    <label><span class="mono">telefono o email</span><input name="contatto" autocomplete="tel" required maxlength="120"></label></div>
+    <label><span class="mono">attività e città</span><input name="azienda" autocomplete="organization" maxlength="120" placeholder="Forno Aurora, Bologna"></label>
+    <label><span class="mono">di cosa parliamo, se vuoi</span><textarea name="note" rows="2" maxlength="1000" placeholder="Un sito, un marchio, un gestionale, ancora non lo so"></textarea></label>
+    <input class="hp" name="sito" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="acts"><button class="btn mag" type="submit"><span class="roll"><span>prenota la call</span><span>prenota la call</span></span><u>→</u></button></div>
+    <p class="err mono" id="cerr" role="alert"></p>
+   </form>
+   <div class="ok" id="ok" hidden><h2>Fatto.</h2><p style="margin-top:14px">Ci sentiamo <b id="okq"></b>. Ti chiamiamo noi al numero che ci hai lasciato; se ci hai dato un’email, ti scriviamo lì per metterci d’accordo.</p><p class="mono" style="font-size:13px;opacity:.6;margin-top:18px">Contrattempo? Scrivici a ciao@fortyeightstudio.it e la spostiamo.</p></div>
+  </div>
+ </div>
+</div></section>
+</main>
+<div id="spacer" aria-hidden="true"></div>
+
+<footer class="foot" id="foot"><div class="wrap">
+ <div class="ft">
+  <p class="mono">Fine della pagina. Inizio del tuo sito?</p>
+  <a class="fw" href="mailto:ciao@fortyeightstudio.it"><span>ciao@fortyeightstudio.it</span><u aria-hidden="true">→</u></a>
+ </div>
+ <div class="fg">
+  <div><span class="mono">scrivici</span><a href="/prenota">Prenota una call</a><a href="mailto:ciao@fortyeightstudio.it">Email</a></div>
+  <div><span class="mono">servizi</span><a href="/siti">Siti</a><a href="/marchi">Marchi</a><a href="/gestionali">Gestionali e app</a></div>
+  <div><span class="mono">dove</span><p>Bologna</p><p class="dim">e ovunque arrivi internet</p></div>
+  <div><span class="mono">orari</span><p>Lun–ven, 9–19</p><p class="dim"><i class="live"></i>il sito è sempre aperto</p></div>
+ </div>
+ <div class="mk" data-m></div>
+ <div class="bot mono"><span>© 2026 Forty Eight</span><a href="/privacy">Privacy e cookie</a><button type="button" class="up" id="up">Torna su ↑</button></div>
+</div></footer>
+
+<nav class="dock" aria-label="Menu"><a href="/" class="k" data-m aria-label="Home"></a><a class="dl" href="/siti"><span class="roll"><span>Siti</span><span>Siti</span></span></a><a class="dl" href="/marchi"><span class="roll"><span>Marchi</span><span>Marchi</span></span></a><a class="dl" href="/gestionali"><span class="roll"><span>Gestionali e app</span><span>Gestionali e app</span></span></a><em id="clk">48:00:00</em><button class="mb" id="mb">Menu</button><a class="c" href="/#parti">Parti adesso</a></nav>
+<div class="menu" id="menu"><button class="x" id="mx">chiudi</button><a href="/">Home</a><a href="/siti">Siti</a><a href="/marchi">Marchi</a><a href="/gestionali">Gestionali e app</a><a href="/#parti">Parti adesso</a></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/base.js"></script>
+<script>
+// Calendario delle call: lun–ven, 10–12 e 16–18 ora italiana, blocchi da 30 minuti, almeno 2 ore prima, fino a 44 giorni avanti.
+{
+const $=id=>document.getElementById(id),SL=[[10,0],[10,30],[11,0],[11,30],[16,0],[16,30],[17,0],[17,30]];
+const MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"],
+ GG=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
+// l'ora italiana di un istante, e l'istante di un'ora italiana (vale anche col cambio dell'ora)
+const fmt=new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Rome",hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"});
+const roma=d=>{const p={};fmt.formatToParts(d).forEach(x=>p[x.type]=+x.value);return p};
+const istante=(y,m,g,h,mi)=>{const t=Date.UTC(y,m,g,h,mi),p=roma(new Date(t));return new Date(t-(Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-t))};
+const p2=n=>String(n).padStart(2,"0");
+let BUSY=new Set(),sel=null,slot=null;
+const oggi=roma(new Date()),base=new Date(Date.UTC(oggi.year,oggi.month-1,oggi.day));
+let vm=new Date(Date.UTC(oggi.year,oggi.month-1,1));
+const libero=d=>d.getTime()>Date.now()+2*36e5+6e4&&d.getTime()<Date.now()+44*864e5&&!BUSY.has(d.getTime());
+const slots=g=>SL.map(([h,mi])=>istante(g.getUTCFullYear(),g.getUTCMonth(),g.getUTCDate(),h,mi));
+const apribile=g=>{const w=g.getUTCDay();return w>0&&w<6&&slots(g).some(libero)};
+const ultimo=new Date(base.getTime()+44*864e5);
+
+function cal(){
+ const y=vm.getUTCFullYear(),m=vm.getUTCMonth();$("mese").textContent=MESI[m]+" "+y;
+ $("pv").disabled=y===base.getUTCFullYear()&&m===base.getUTCMonth();
+ $("nx").disabled=new Date(Date.UTC(y,m+1,1))>ultimo;
+ let h=["L","M","M","G","V","S","D"].map(w=>`<span class="w">${w}</span>`).join("");
+ const vuoti=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7;h+="<span></span>".repeat(vuoti);
+ const n=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+ for(let g=1;g<=n;g++){const d=new Date(Date.UTC(y,m,g)),ok=apribile(d),k=d.getTime();
+  h+=`<button type="button" class="day${k===base.getTime()?" oggi":""}${sel&&k===sel.getTime()?" on":""}" data-k="${k}" ${ok?"":"disabled"} aria-label="${GG[d.getUTCDay()]} ${g} ${MESI[m]}${ok?"":", non disponibile"}">${g}</button>`}
+ $("gd").innerHTML=h;
+ $("gd").querySelectorAll(".day:not([disabled])").forEach(b=>b.onclick=()=>{sel=new Date(+b.dataset.k);slot=null;cal();orari();
+  if(innerWidth<900)setTimeout(()=>$("p1").scrollIntoView({behavior:"smooth",block:"start"}),60)});
+}
+function orari(){
+ if(!sel)return;
+ $("dt").textContent=GG[sel.getUTCDay()].replace(/^./,c=>c.toUpperCase())+" "+sel.getUTCDate()+" "+MESI[sel.getUTCMonth()]+".";
+ $("hint").textContent="Scegli l’ora. Quelle barrate sono già prese o troppo vicine.";
+ const s=slots(sel),chip=d=>{const p=roma(d),t=p2(p.hour)+":"+p2(p.minute);
+  return `<button type="button" class="chip${slot&&slot.getTime()===d.getTime()?" on":""}" data-t="${d.getTime()}" ${libero(d)?"":"disabled"}>${t}</button>`};
+ $("am").innerHTML=s.slice(0,4).map(chip).join("");$("pm").innerHTML=s.slice(4).map(chip).join("");
+ $("orari").hidden=false;
+ document.querySelectorAll("#orari .chip:not([disabled])").forEach(b=>b.onclick=()=>{slot=new Date(+b.dataset.t);orari();
+  const p=roma(slot),f=roma(new Date(slot.getTime()+18e5));
+  $("tkd").textContent=GG[sel.getUTCDay()]+" "+sel.getUTCDate()+" "+MESI[sel.getUTCMonth()]+" · "+p2(p.hour)+":"+p2(p.minute)+"–"+p2(f.hour)+":"+p2(f.minute);
+  $("cf").hidden=false;$("cerr").textContent="";
+  setTimeout(()=>{const i=$("cf").querySelector("input");i.focus({preventScroll:true});$("cf").scrollIntoView({behavior:"smooth",block:"nearest"})},60)});
+ if(!slot)$("cf").hidden=true;
+}
+async function occupati(){
+ try{const r=await fetch(SB.url+"/rest/v1/rpc/orari_occupati",{method:"POST",headers:{apikey:SB.key,Authorization:"Bearer "+SB.key,"Content-Type":"application/json"},body:"{}"});
+  if(r.ok)BUSY=new Set((await r.json()).map(x=>new Date(x).getTime()))}catch(_){}
+}
+$("pv").onclick=()=>{vm=new Date(Date.UTC(vm.getUTCFullYear(),vm.getUTCMonth()-1,1));cal()};
+$("nx").onclick=()=>{vm=new Date(Date.UTC(vm.getUTCFullYear(),vm.getUTCMonth()+1,1));cal()};
+
+// quello che avevi già scritto nel modulo «Parti adesso»
+const cf=$("cf");
+try{const p=JSON.parse(sessionStorage.f48c||"null");if(p)["nome","contatto","azienda","note"].forEach(k=>{if(p[k])cf.elements[k].value=p[k]})}catch(_){}
+
+cf.onsubmit=async e=>{e.preventDefault();const err=$("cerr");err.textContent="";
+ const f=new FormData(cf),v=k=>(f.get(k)||"").trim(),nome=v("nome"),contatto=v("contatto");
+ if(!slot)return err.textContent="Scegli prima giorno e ora.";
+ if(!nome)return err.textContent="Ci manca il tuo nome.";
+ if(contatto.length<6)return err.textContent="Lasciaci un telefono o un'email.";
+ const btn=cf.querySelector("[type=submit]");btn.disabled=true;
+ const d={quando:slot.toISOString(),nome,contatto,azienda:v("azienda")||null,note:v("note")||null};
+ try{if(!v("sito")){
+   let r=await fetch("/api/call",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).catch(()=>null);
+   if(!r||r.status===404||r.status===405)r=await fetch(SB.url+"/rest/v1/chiamate",{method:"POST",headers:{apikey:SB.key,Authorization:"Bearer "+SB.key,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(d)});
+   if(r.status===409){await occupati();slot=null;cal();orari();throw "preso"}
+   if(!r.ok)throw 0}
+  const p=roma(slot);$("okq").textContent=GG[sel.getUTCDay()]+" "+sel.getUTCDate()+" "+MESI[sel.getUTCMonth()]+" alle "+p2(p.hour)+":"+p2(p.minute);
+  try{delete sessionStorage.f48c}catch(_){}
+  ["p1","orari"].forEach(id=>$(id).hidden=true);cf.hidden=true;$("ok").hidden=false;
+  document.querySelector(".cal").style.pointerEvents="none";document.querySelector(".cal").style.opacity=".35";
+  $("ok").scrollIntoView({behavior:"smooth",block:"center"})}
+ catch(x){err.textContent=x==="preso"?"Quell'orario l'ha appena preso qualcun altro. Scegline un altro.":"Non è partita. Riprova tra un attimo, o scrivici a ciao@fortyeightstudio.it."}
+ finally{btn.disabled=false}};
+
+cal();occupati().then(()=>{cal();orari()});
+}
+</script>
+</body>
+</html>

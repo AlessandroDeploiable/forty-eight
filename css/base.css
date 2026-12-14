@@ -150,3 +150,11 @@ img{height:auto}
 
 .cta{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap}
 @media(max-width:700px){section{padding:88px 0}.lab{margin-bottom:28px}}
+.chi .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%}
+.chi textarea{font:inherit;font-size:18px;font-weight:500;color:inherit;background:transparent;border:0;border-bottom:1.5px solid currentColor;padding:8px 0;border-radius:0;outline:0;resize:none;min-height:2.6em;field-sizing:content;max-height:9em}
+.chi textarea:focus{border-bottom-width:3px}
+.chi ::placeholder{color:inherit;opacity:.35}
+.chi .acts{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:center;margin-top:6px}
+.tc{display:inline-flex;align-items:center;border:1.5px solid currentColor;border-radius:99px;padding:14px 22px;font-weight:700;font-size:17px;transition:background .2s,color .2s}
+.tc:hover{background:var(--bk);color:var(--pa);border-color:var(--bk)}
+@media(max-width:600px){.chi .two{grid-template-columns:1fr}.chi .acts{flex-direction:column;align-items:stretch}.chi .acts .btn,.chi .acts .tc{justify-content:center}}

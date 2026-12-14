@@ -50,21 +50,25 @@ if(k4){const steps=[...k4.querySelectorAll(".step")],q=steps.length-1,dots=docum
  const chi=document.getElementById("chi"),err=document.getElementById("err");
  k4.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{ans[b.parentNode.dataset.k]=b.textContent;
   if(si<q-2)return go(si+1);
-  const t=`Ciao Forty Eight! Ho questa attività: ${ans["attività"].toLowerCase()}. Mi serve: ${ans.serve.toLowerCase()}. Per quando: ${ans.quando.toLowerCase()}.`;
-  document.getElementById("sum").textContent="«"+t+"»";
-  document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent(t);go(q-1)});
+  document.getElementById("sum").textContent=[ans["attività"],ans.serve,ans.quando].filter(Boolean).join(" · ");go(q-1)});
+ // «prenota una call»: quello che hai già scritto ti segue nella pagina del calendario
+ const keep=()=>{try{const f=new FormData(chi);sessionStorage.f48c=JSON.stringify({nome:f.get("nome"),contatto:f.get("contatto"),azienda:f.get("azienda"),
+  note:[ans["attività"],ans.serve,ans.quando].filter(Boolean).join(" · ")+(f.get("note")?"\n"+f.get("note"):"")})}catch(_){}};
+ ["tocall","tocall2"].forEach(id=>{const l=document.getElementById(id);l&&l.addEventListener("click",keep)});
  chi.onsubmit=async e=>{e.preventDefault();err.textContent="";
-  const f=new FormData(chi),nome=f.get("nome").trim(),contatto=f.get("contatto").trim();
+  const f=new FormData(chi),v=k=>(f.get(k)||"").trim(),nome=v("nome"),contatto=v("contatto");
   if(!nome)return err.textContent="Ci manca il tuo nome.";
   if(contatto.length<6)return err.textContent="Lasciaci un telefono o un'email.";
   const btn=chi.querySelector("[type=submit]");btn.disabled=true;
-  try{if(!f.get("sito")){
-    if(!SB.url)throw 0;
-    const r=await fetch(SB.url+"/rest/v1/richieste",{method:"POST",headers:{apikey:SB.key,Authorization:"Bearer "+SB.key,"Content-Type":"application/json",Prefer:"return=minimal"},
-     body:JSON.stringify({nome,contatto,attivita:ans["attività"],serve:ans.serve,quando:ans.quando,pagina:location.pathname.split("/").pop().replace(/\.html$/,"")||"index"})});
+  const d={nome,contatto,azienda:v("azienda")||null,link:v("link")||null,note:v("note")||null,attivita:ans["attività"]||null,serve:ans.serve||null,quando:ans.quando||null,
+   pagina:location.pathname.split("/").pop().replace(/\.html$/,"")||"index"};
+  try{if(!v("sito")){
+    // prima il server (salva e ci manda l'email); se non c'è, come in anteprima, si salva direttamente
+    let r=await fetch("/api/richiesta",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).catch(()=>null);
+    if(!r||r.status===404||r.status===405)r=await fetch(SB.url+"/rest/v1/richieste",{method:"POST",headers:{apikey:SB.key,Authorization:"Bearer "+SB.key,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(d)});
     if(!r.ok)throw 0}
-   document.getElementById("nm").textContent=nome.split(" ")[0];go(q)}
-  catch(_){err.textContent="Non è partita. Riprova, o scrivici su WhatsApp."}
+   keep();document.getElementById("nm").textContent=nome.split(" ")[0];go(q)}
+  catch(_){err.textContent="Non è partita. Riprova tra un attimo, o scrivici a ciao@fortyeightstudio.it."}
   finally{btn.disabled=false}};
  document.getElementById("again").onclick=()=>{chi.reset();err.textContent="";go(0)}}
 
@@ -77,7 +81,7 @@ if(clk){let s=48*3600;setInterval(()=>{s=s>0?s-1:48*3600;clk.textContent=p2(Math
 lenis.on("scroll",({progress})=>R.style.setProperty("--sp",(progress||0).toFixed(4)));
 
 // passaggio tra le pagine: un telo arancione con il 48 e il nome della pagina
-{const NOMI={"index":"Home","":"Home","siti":"(01) Siti","marchi":"(02) Marchi","gestionali":"(03) Gestionali e app","privacy":"Privacy e cookie"};
+{const NOMI={"index":"Home","":"Home","siti":"(01) Siti","marchi":"(02) Marchi","gestionali":"(03) Gestionali e app","privacy":"Privacy e cookie","prenota":"Prenota una call"};
  const pt=document.createElement("div");pt.className="pt";pt.setAttribute("aria-hidden","true");
  pt.innerHTML=`<div class="in"><span class="k">${M}</span><span class="mono"></span></div>`;document.body.appendChild(pt);
  const lab=pt.querySelector(".mono"),file=u=>u.pathname.split("/").pop().replace(/\.html$/,"");
