@@ -379,8 +379,8 @@ gsap.set("#frm",{opacity:0,scale:.94});
 const heroTl=gsap.timeline({paused:true}).to("#frm",{opacity:1,scale:1,duration:.4,ease:"power2.out"},0);
 frs.forEach((f,i)=>{const k=+f.dataset.to,at=.15+i*.13;
  heroTl.to(f,{left:"13%",top:(34+k*11.6)+"%",width:"83%",height:"10.6%",rotation:0,duration:.6,ease:"power2.inOut"},at)
-  .to(f.querySelector(".ms"),{opacity:0,duration:.25},at+.3)
-  .to(f.querySelector(".rw"),{opacity:1,duration:.25},at+.38)});
+  .to(f.querySelector(".ms"),{opacity:0,duration:.15},at+.05)
+  .to(f.querySelector(".rw"),{opacity:1,duration:.2},at+.42)});
 let counted=false;
 const countUp=()=>{if(counted)return;counted=true;$$(".cu").forEach(e=>gsap.to({v:0},{v:+e.dataset.n,duration:.8,ease:"power2.out",onUpdate(){e.textContent=Math.round(this.targets()[0].v)}}))};
 const capa=$("#capa");let capS=0;

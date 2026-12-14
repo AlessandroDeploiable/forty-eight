@@ -120,7 +120,7 @@
 .o-so .bd{background:var(--pf);color:var(--pb);padding:18px;border-radius:22px}
 .o-so .hd{display:flex;gap:14px;align-items:center;margin-bottom:14px}
 .o-so .av{width:64px;height:64px;border-radius:50%;background:var(--pc);display:grid;place-items:center;font:900 30px "Mona";font-stretch:125%;color:var(--pb);flex:none}
-.o-so .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.o-so .gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.o-so .gr i{min-width:0;width:100%;display:block}
 .o-so .gr i{aspect-ratio:1;background:var(--pb)}
 .o-so .gr i:nth-child(3n+2){background:var(--pc)}.o-so .gr i:nth-child(4n){background:color-mix(in srgb,var(--pb),transparent 75%)}
 .o-mn{left:24%;top:620px;width:330px}
