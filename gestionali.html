@@ -75,6 +75,17 @@
 .chip.p{background:var(--or);border-color:var(--or);color:var(--bk)}
 .chip.r{opacity:.45}
 .scr2 .chip{border-color:rgba(246,241,231,.3)}
+/* un gestionale già al lavoro */
+.gl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;align-items:center}
+.gl h2{font-size:clamp(70px,9vw,150px);margin:16px 0 24px}
+.gl p{font-size:19px;max-width:430px}
+.gl ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.gl li{border:1.5px solid currentColor;border-radius:99px;padding:6px 13px;font:500 13px "Plex Mono"}
+.gl small{display:block;margin-top:18px;font:500 12px "Plex Mono";opacity:.55}
+.gl .gf{position:relative;overflow:hidden;aspect-ratio:16/11;background:#F25C9A;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.gl .gf img.d{position:absolute;left:7%;top:10%;width:86%;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.gl .gf img.p{position:absolute;right:5%;bottom:-10%;width:23%;border-radius:16px;border:4px solid #0D0E12}
+@media(max-width:900px){.gl{grid-template-columns:minmax(0,1fr);gap:36px}}
 /* cosa sostituisce: si barra mentre scorri */
 .via h2{font-size:clamp(20px,2vw,26px);font-weight:600;max-width:560px;margin-bottom:60px}
 .via ul{list-style:none;border-top:1.5px solid color-mix(in srgb,var(--fg),transparent 75%)}
@@ -304,8 +315,16 @@
  </div>
 </div></section>
 
+<section data-l="pa" id="lavoro"><div class="wrap">
+ <div class="lab mono">(05) Un gestionale già al lavoro</div>
+ <div class="gl">
+  <div data-in><span class="mono">chef a domicilio</span><h2 class="t">D<i>a</i>|Tè</h2><p>Cene, spese e preventivi stavano tra WhatsApp e un quaderno. Adesso lo chef apre il telefono e vede la prossima cena, quanto ha in cassa e chi deve ancora pagare. Fatto per lui, pezzo per pezzo.</p><ul><li>cene</li><li>calendario</li><li>preventivi</li><li>conti</li></ul><small>nella foto, numeri di prova</small></div>
+  <div class="gf" data-in><img class="d" src="img/date-g.jpg" alt="Il gestionale di Da|Tè da computer: prossima cena, cassa, incassi del mese" loading="lazy" width="1440" height="900"><img class="p" src="img/date-g-m.jpg" alt="" loading="lazy" width="780" height="1688"></div>
+ </div>
+</div></section>
+
 <section class="lg" data-l="bk" id="ore"><div class="wrap">
- <div class="lab mono">(05) Le tue 48 ore</div>
+ <div class="lab mono">(06) Le tue 48 ore</div>
  <h2 class="t">Dal quadern<i>o</i><br><em>al telefon<i>o</i>.</em></h2>
  <div class="term" id="term">
   <div class="th"><span>registro del progetto</span><span>forty eight</span></div>
@@ -318,7 +337,7 @@
 </div></section>
 
 <section data-l="pa" id="domande"><div class="wrap" style="max-width:980px">
- <div class="lab mono">(06) Prima che ce lo chiedi</div>
+ <div class="lab mono">(07) Prima che ce lo chiedi</div>
  <div class="acc">
   <details><summary>I miei dati dove finiscono?</summary><p>Restano tuoi, su server in Europa, con copie di sicurezza ogni giorno. Se un giorno vuoi andartene, te li diamo tutti in un file.</p></details>
   <details><summary>Non sono bravo con la tecnologia. Ce la faccio?</summary><p>È fatto apposta. Ogni schermata ha solo i bottoni che usi davvero, con le parole che usi tu al banco.</p></details>
