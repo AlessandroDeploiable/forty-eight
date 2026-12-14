@@ -58,12 +58,12 @@
 .ad .ini{font:900 clamp(60px,6vw,96px)/1 "Mona";font-stretch:125%;letter-spacing:-.06em}
 .f-stretto .ad .ini{font-stretch:75%}.f-sottile .ad .ini{font-weight:300}.f-mono .ad .ini{font-family:"Plex Mono"}
 /* sacchetto */
-.bag{display:grid;place-items:center;background:color-mix(in srgb,var(--pb),transparent 92%);border-radius:18px;padding:30px 20px 20px}
+.bag{display:grid;place-items:center;background:color-mix(in srgb,var(--pb),transparent 92%);border-radius:18px;padding:30px 20px 44px}
 .bag .b{width:74%;aspect-ratio:.82;background:var(--pc);color:var(--pb);position:relative;display:grid;place-items:center;padding:16% 10% 10%;border-radius:4px 4px 10px 10px;margin-top:14%;box-shadow:0 20px 30px rgba(13,14,18,.18)}
 .bag .b::before{content:"";position:absolute;left:30%;right:30%;top:-22%;height:22%;border:5px solid var(--pb);border-bottom:0;border-radius:40px 40px 0 0;opacity:.85}
 .bag .b .nmo{align-self:center}
 @media(max-width:1000px){.play{grid-template-columns:1fr}.ctl{position:static}}
-@media(max-width:600px){.stage{grid-template-columns:1fr}.sg{min-height:180px;padding:40px 24px}}
+@media(max-width:600px){.stage{grid-template-columns:1fr 1fr;gap:12px}.sg{min-height:180px;padding:40px 24px}.ad{aspect-ratio:auto;padding:16px 0 36px}.ad .ini{font-size:48px}.bag{padding:14px 10px 40px}.mk .tg{left:12px;bottom:10px}}
 
 /* S9 come nasce un segno */
 .seg{padding:0}
@@ -88,7 +88,8 @@
 .cv .ap.a3{left:50%;bottom:7%;transform:translateX(-50%);background:rgba(13,14,18,.9);border-radius:99px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;color:var(--pa);font-weight:600;font-size:14px}
 .cv .ap.a3 .k{width:44px;color:var(--or)}
 .cv .ap.a3 b{background:var(--or);color:var(--bk);padding:8px 12px;border-radius:99px}
-@media(max-width:900px){.seg-g{grid-template-columns:1fr;gap:20px}.stp{height:210px}.stp h3{font-size:48px}.stp p{font-size:16px}.seg .pin{align-items:start;padding-top:40px}}
+@media(max-width:900px){.seg-g{grid-template-columns:1fr;gap:20px}.stp{height:210px}.stp h3{font-size:48px}.stp p{font-size:16px}.seg .pin{align-items:start;padding-top:40px}.cv{aspect-ratio:1.1}.cv .ap.a1{width:25%;height:auto;aspect-ratio:1;left:5%;top:6%}.cv .ap.a2{width:14%;height:auto;aspect-ratio:1;border-radius:24%;right:5%;top:7%}.cv .ap.a3{font-size:12px;gap:8px;padding:5px 5px 5px 12px;bottom:5%}.cv .ap.a3 .k{width:30px}.cv .ap.a3 b{padding:6px 10px}}
+.cv .ap.a3{white-space:nowrap}
 
 /* il kit sul tavolo */
 .kit-h{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
@@ -127,7 +128,7 @@
 .o-mn .bd div{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(13,14,18,.3)}
 .o-mn .bd .nmo{margin-bottom:10px}
 @media(max-width:1000px){.tav{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:30px 20px}.ob{position:static;width:auto!important}.o-sg{grid-column:1/-1}.o-bv .bd{height:220px}.o-bv .c1,.o-bv .c2{width:88%}.o-ad .bd{width:180px;height:180px}}
-@media(max-width:600px){.tav{grid-template-columns:1fr}}
+@media(max-width:600px){.tav{gap:34px 16px;align-items:center}.o-sg,.o-bv,.o-so,.o-mn{grid-column:1/-1}.o-sg .bd{height:170px;padding:30px 22px}.o-bv .bd{height:200px}.o-bv .c1,.o-bv .c2{width:80%;height:160px}.o-bv .c2{left:17%}.o-ad .bd{width:100%;height:auto;aspect-ratio:1}.o-ad .ini{font-size:56px}.o-tm .bd{padding:14px 8px;transform:rotate(-6deg)}.o-tm .lb{margin-top:22px}}
 
 /* 48 ore in orizzontale */
 .oriz{padding:0;overflow:hidden}
@@ -301,7 +302,7 @@ nin.addEventListener("input",paint);
 const pick=(id,fn)=>document.querySelectorAll("#"+id+" button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#"+id+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));fn(b);paint()});
 pick("fch",b=>[stage,tav].forEach(s=>{s.className=s.className.replace(/f-\w+/,"f-"+b.dataset.f)}));
 pick("cch",b=>{const [pb,pf,pc]=b.dataset.c.split(",");[stage,...document.querySelectorAll(".ob")].forEach(s=>{s.style.setProperty("--pb",pb);s.style.setProperty("--pf",pf);s.style.setProperty("--pc",pc)})});
-document.fonts.ready.then(paint);addEventListener("resize",paint);paint();
+document.fonts.ready.then(paint);onW(paint);paint();
 
 // S9 come nasce un segno: parola, tratto, peso, colore, ovunque
 const st=[...document.querySelectorAll("#stp>div")],paths=[...document.querySelectorAll("#draw path")],g=document.querySelector("#draw g");

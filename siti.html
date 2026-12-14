@@ -69,13 +69,13 @@
 .res .me .st{display:inline-block;margin-top:8px;background:var(--az);color:var(--bk);font:500 11px "Plex Mono";padding:4px 8px;border-radius:99px}
 .res .gh i{display:block;height:9px;background:rgba(13,14,18,.12);border-radius:5px;margin:4px 0}
 .res .gh i:first-child{width:60%;height:12px}
-.chatp{margin-top:16px;display:grid;gap:10px}
+.chatp{margin-top:104px;display:grid;gap:10px}
 .chatp .in{background:#fff;border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:14.5px;font-weight:500;justify-self:start;max-width:88%}
 .chatp .ts{font:500 10.5px "Plex Mono";opacity:.5;text-align:center}
 .notif{position:absolute;left:10px;right:10px;top:50px;background:rgba(13,14,18,.9);color:var(--pa);border-radius:18px;padding:12px 14px;font-size:13px;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;z-index:6;opacity:0}
 .notif .k{width:34px;height:34px;border-radius:9px;background:var(--or);color:var(--bk);display:grid;place-items:center}
 .notif .k svg{width:80%}
-@media(max-width:900px){.sera-g{grid-template-columns:1fr;gap:10px}.sera .ph{zoom:var(--z,.6);order:-1}.cap{height:190px}.cap .hh{font-size:58px}.cap h3{font-size:40px;margin-top:10px}.cap p{font-size:15px;margin-top:10px}.bars{margin-top:14px}.sera .pin{align-items:center;padding:20px 0 84px}.sera .lab{margin-bottom:16px}}
+@media(max-width:900px){.sera-g{grid-template-columns:1fr;gap:10px}.sera .ph{zoom:var(--z,.6);order:-1}.cap{height:190px}.cap .hh{font-size:58px}.cap h3{font-size:40px;margin-top:10px}.cap p{font-size:15px;margin-top:10px}.bars{margin-top:14px}.sera .pin{align-items:center;padding:14px 0 112px}.sera .lab{margin-bottom:16px}}
 
 /* bento: dentro c'è */
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:20px}
@@ -87,7 +87,9 @@
 .tile p{font-size:16.5px;max-width:360px;opacity:.8}
 .tile .n{position:absolute;top:22px;right:34px;opacity:.5}
 .oz{display:grid;gap:2px;font:500 14px "Plex Mono"}
-.oz div{display:flex;justify-content:space-between;padding:7px 10px}
+.oz div{display:flex;justify-content:space-between;gap:14px;padding:7px 10px;white-space:nowrap}
+.opn{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end}
+@media(max-width:600px){.opn{grid-template-columns:1fr;gap:16px}}
 .oz .td{background:var(--bk);color:var(--pa)}
 .badge{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:-.02em}
 .badge::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--or);box-shadow:0 0 0 5px color-mix(in srgb,var(--or),transparent 75%)}
@@ -193,7 +195,7 @@
  <div class="bento">
   <div class="tile w4" data-in><span class="n mono">a</span>
    <div><h3>Dice se sei aperto.<br>Adesso.</h3><p style="margin-top:12px">Il sito guarda l'ora e lo dice da solo. La domanda che ti fanno di più, risolta.</p></div>
-   <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end"><span class="badge" id="badge">Aperto adesso</span><div class="oz" id="oz"></div></div></div>
+   <div class="opn"><span class="badge" id="badge">Aperto adesso</span><div class="oz" id="oz"></div></div></div>
   <div class="tile" data-in><span class="n mono">b</span><div><h3>Lo cambi dal telefono.</h3><p style="margin-top:12px">Ferie, orari, un piatto nuovo. Come scrivere un messaggio.</p></div>
    <label class="sw"><input type="checkbox" id="ferie"><i></i>Chiuso per ferie</label></div>
   <div class="tile w3" data-in><span class="n mono">c</span><div><h3>Ti trovano su Google.</h3><p style="margin-top:12px">Scritto per farsi trovare da chi cerca quello che fai, nella tua zona.</p></div>
@@ -292,8 +294,8 @@ gsap.to(".sh .ph",{y:-80,rotate:-2,ease:"none",scrollTrigger:{trigger:".sh",star
 
 // S9 su schermi stretti il telefono si rimpicciolisce tutto intero, in proporzione all'altezza
 const fitPh=()=>{const ph=document.querySelector(".sera .ph");if(innerWidth>900){ph.style.removeProperty("--z");return}
- const z=Math.max(.42,Math.min(.85,(innerHeight-400)/633));ph.style.setProperty("--z",z.toFixed(3))};
-fitPh();addEventListener("resize",()=>{fitPh();ScrollTrigger.refresh()});
+ const z=Math.max(.42,Math.min(.85,(innerHeight-372)/633));ph.style.setProperty("--z",z.toFixed(3))};
+fitPh();onW(()=>{fitPh();ScrollTrigger.refresh()});
 // S9 una sera qualunque: quattro schermate legate allo scorrimento
 const caps=[...document.querySelectorAll("#cap>div")],scs=[...document.querySelectorAll(".sera .sc")],bars=[...document.querySelectorAll("#bars b")];
 const qt=document.getElementById("qt"),Q="forno aperto domenica",ptm=document.getElementById("ptm"),notif=document.getElementById("notif");let cur=-1;

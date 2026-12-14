@@ -70,6 +70,7 @@
 .m-rc div{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(36,37,43,.3)}
 .m-rc .x{color:var(--or);font:800 2.6cqw "Mona";margin-top:1.2cqw;display:block;transform:rotate(-3deg)}
 @media(max-width:900px){.gh-g{grid-template-columns:1fr;gap:40px}.gh .pin{padding-bottom:90px}}
+@media(max-width:700px){.sw{margin:0 -18px}}
 .chip{font:500 11.5px "Plex Mono";padding:5px 10px;border-radius:99px;border:1px solid rgba(246,241,231,.3);white-space:nowrap}
 .chip.p{background:var(--or);border-color:var(--or);color:var(--bk)}
 .chip.r{opacity:.45}
@@ -128,7 +129,7 @@
 .toast .k{width:38px;height:38px;flex:none;border-radius:10px;background:var(--bk);color:var(--or);display:grid;place-items:center}
 .toast .k span{width:70%}
 .dm-f{display:flex;justify-content:space-between;margin-top:18px;opacity:.6}
-@media(max-width:900px){.ga{grid-template-columns:1fr}.ga aside{display:none}.ga .mn{padding:22px 18px}.add{grid-template-columns:1fr 1fr}.add input,.cosa{grid-column:1/-1}.cosa button{padding:12px;flex:1}.rows li{grid-template-columns:52px 1fr;}.rows .st{grid-column:2;justify-self:start;margin-top:4px}.cnt{flex-wrap:wrap}.cnt button b{font-size:22px}}
+@media(max-width:900px){.ga{grid-template-columns:1fr}.ga aside{display:none}.ga .mn{padding:22px 18px}.add{grid-template-columns:1fr 1fr}.add input,.cosa{grid-column:1/-1}.cosa button{padding:12px;flex:1}.rows li{grid-template-columns:48px 1fr auto;gap:10px}.rows .n{font-size:16px}.cnt{flex-wrap:wrap}.cnt button b{font-size:22px}}
 
 /* su misura */
 .mi h2{font-size:clamp(64px,9.6vw,156px)}
@@ -195,8 +196,9 @@
 .term .l:last-child{border-bottom:0}
 .term .o{color:var(--or);font-family:"Mona";font-weight:900;font-stretch:125%;font-size:clamp(30px,3vw,44px);letter-spacing:-.04em;line-height:1}
 .term .tx{min-height:1.5em}
-.term .tx::after{content:"▍";color:var(--or);opacity:0}
-.term .l.ty .tx::after{opacity:1;animation:bl .8s steps(1) infinite}
+.term .tx .cur{color:var(--or);font-style:normal;display:inline-block;width:0;opacity:0}
+.term .tx .rest{opacity:0}
+.term .l.ty .tx .cur{opacity:1;animation:bl .8s steps(1) infinite}
 .term .ok{color:var(--or);opacity:0;font-size:13px}
 @keyframes bl{50%{opacity:0}}
 @media(max-width:700px){.term .l{grid-template-columns:1fr;gap:8px}.term .ok{display:none}}
@@ -385,7 +387,7 @@ const capa=$("#capa");let capS=0;
 const onHero=p=>{heroTl.progress(p);if(p>.85)countUp();const s=p>.6?1:0;
  if(s!==capS){capS=s;capa.innerHTML=s?"dopo: <b>un posto solo</b>":"prima: <b>5 posti diversi</b>";gsap.fromTo(capa,{y:8,opacity:0},{y:0,opacity:1,duration:.3})}};
 if(DESK&&!RM)ScrollTrigger.create({trigger:"#gpin",start:"top top",end:"+=150%",pin:true,scrub:.5,onUpdate:s=>onHero(s.progress)});
-else if(!RM)ScrollTrigger.create({trigger:"#sw",start:"top 65%",end:"bottom 30%",scrub:.5,onUpdate:s=>onHero(s.progress)});
+else if(!RM)ScrollTrigger.create({trigger:"#sw",start:"top 82%",end:"center 48%",scrub:.5,onUpdate:s=>onHero(s.progress)});
 else{onHero(1)}
 // cosa sostituisce: ogni riga si barra mentre scorri
 $$(".via li").forEach(li=>{const tl=gsap.timeline({scrollTrigger:{trigger:li,start:"top 78%",end:"top 45%",scrub:true}});
@@ -443,9 +445,12 @@ gsap.from("#nts .nt",{x:60,opacity:0,stagger:.18,duration:.8,ease:"power3.out",s
 
 // registro: le righe si scrivono da sole
 $$("#term .l").forEach((l,i)=>{const tx=l.querySelector(".tx"),t=tx.dataset.t;
- if(RM){tx.textContent=t;l.querySelector(".ok").style.opacity=1;return}
+ // il testo c'è già tutto (invisibile): la riga ha subito l'altezza giusta e sotto non si sposta niente
+ const a=document.createElement("span"),c=document.createElement("i"),b=document.createElement("span");c.className="cur";c.textContent="▍";b.className="rest";b.textContent=t;tx.textContent="";tx.append(a,c,b);
+ const put=n=>{a.textContent=t.slice(0,n);b.textContent=t.slice(n)};
+ if(RM){put(t.length);l.querySelector(".ok").style.opacity=1;return}
  ScrollTrigger.create({trigger:l,start:"top 82%",once:true,onEnter:()=>{l.classList.add("ty");const o={n:0};
-  gsap.to(o,{n:t.length,duration:t.length*.022,delay:.15,ease:"none",onUpdate:()=>tx.textContent=t.slice(0,Math.round(o.n)),
+  gsap.to(o,{n:t.length,duration:t.length*.022,delay:.15,ease:"none",onUpdate:()=>put(Math.round(o.n)),
    onComplete:()=>{l.classList.remove("ty");gsap.to(l.querySelector(".ok"),{opacity:1,duration:.3})}})}})});
 </script>
 </body>

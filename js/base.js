@@ -2,7 +2,9 @@
 const M=`<svg class="m" viewBox="-36 -4 330 158" aria-hidden="true"><g transform="skewX(-13) translate(22 0)" fill="currentColor" fill-rule="evenodd"><path d="M56 0H112V88H132V122H112V150H72V122H0V92Z M72 52V88H42Z"/><path d="M168 0H246L268 22V58L256 75L268 92V128L246 150H168L146 128V92L158 75L146 58V22Z M186 30H228V60H186Z M186 90H228V120H186Z"/></g></svg>`;
 document.querySelectorAll("[data-m]").forEach(e=>e.insertAdjacentHTML("afterbegin",M));
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,p2=n=>String(n).padStart(2,"0"),HOVER=matchMedia("(hover:hover)").matches;
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
+// onW: reagisce solo se cambia la larghezza (su telefono la barra del browser cambia solo l'altezza)
+const onW=f=>{let w=innerWidth;addEventListener("resize",()=>{if(innerWidth!==w){w=innerWidth;f()}})};
 const lenis=new Lenis({lerp:.11});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
 
 // M2 menu a tutto schermo
@@ -19,7 +21,7 @@ const foot=document.getElementById("foot"),spacer=document.getElementById("space
 if(foot&&spacer){let fa=null;const fit=()=>{const tall=foot.offsetHeight>innerHeight;foot.classList.toggle("flow",tall);spacer.style.height=tall?"0px":foot.offsetHeight+"px";
   if(tall&&!fa&&!RM)fa=gsap.fromTo("#foot .mk",{yPercent:35,scale:.92,transformOrigin:"50% 100%"},{yPercent:0,scale:1,ease:"none",scrollTrigger:{trigger:"#foot .mk",start:"top bottom",end:"bottom bottom",scrub:true}});
   if(!tall&&fa){fa.scrollTrigger.kill();fa.kill();fa=null;gsap.set("#foot .mk",{clearProps:"transform"})}
-  ScrollTrigger.refresh()};fit();let rt;const later=()=>{clearTimeout(rt);rt=setTimeout(fit,150)};addEventListener("resize",later);
+  ScrollTrigger.refresh()};fit();let rt;const later=()=>{clearTimeout(rt);rt=setTimeout(fit,150)};onW(later);
  let lh=foot.offsetHeight;new ResizeObserver(()=>{if(foot.offsetHeight!==lh){lh=foot.offsetHeight;later()}}).observe(foot);if(document.fonts)document.fonts.ready.then(later)}
 
 // S7 fondo che cambia colore sezione per sezione
