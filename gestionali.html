@@ -69,7 +69,7 @@
 .m-rc b{display:block;font-weight:500;letter-spacing:.06em;margin-bottom:.8cqw}
 .m-rc div{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(36,37,43,.3)}
 .m-rc .x{color:var(--or);font:800 2.6cqw "Mona";margin-top:1.2cqw;display:block;transform:rotate(-3deg)}
-@media(max-width:900px){.gh-g{grid-template-columns:1fr;gap:40px}.gh .pin{padding-bottom:90px}}
+@media(max-width:900px){.gh-g{grid-template-columns:minmax(0,1fr);gap:40px}.gh .pin{padding-bottom:90px}}
 @media(max-width:700px){.sw{margin:0 -18px}}
 .chip{font:500 11.5px "Plex Mono";padding:5px 10px;border-radius:99px;border:1px solid rgba(246,241,231,.3);white-space:nowrap}
 .chip.p{background:var(--or);border-color:var(--or);color:var(--bk)}
@@ -186,7 +186,8 @@
 .nt b{display:flex;justify-content:space-between;gap:10px;font-size:13px}
 .nt b span{font:500 11.5px "Plex Mono";opacity:.55;font-weight:500}
 @media(max-width:1100px){.ap-g{grid-template-columns:1fr auto}.nts{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}.nt:nth-child(n){margin:0;max-width:none}}
-@media(max-width:700px){.ap-g{grid-template-columns:1fr}.ap-g .ph{justify-self:center}.nts{grid-template-columns:1fr}}
+@media(max-width:350px){.gh h1{font-size:23vw}.ap-g h2{font-size:17.5vw}}
+@media(max-width:700px){.ap-g{grid-template-columns:minmax(0,1fr)}.ap-g .ph{justify-self:center}.nts{grid-template-columns:1fr}}
 
 /* registro delle 48 ore */
 .lg h2{font-size:clamp(70px,10vw,160px);margin-bottom:60px}
@@ -371,7 +372,7 @@ const DESK=matchMedia("(min-width:901px)").matches;
 
 // entrata
 gsap.from(".gh h1>span",{yPercent:60,opacity:0,stagger:.1,duration:1,ease:"power4.out"});
-gsap.from(".fr .ms",{y:60,opacity:0,stagger:.08,duration:.9,delay:.25,ease:"power3.out"});
+gsap.from(".fr",{y:60,opacity:0,stagger:.08,duration:.9,delay:.25,ease:"power3.out"});
 
 // HERO: ogni appunto sparso vola nella sua riga del gestionale
 const frs=$$(".fr");frs.forEach(f=>gsap.set(f,{rotation:+f.dataset.r}));
@@ -379,15 +380,15 @@ gsap.set("#frm",{opacity:0,scale:.94});
 const heroTl=gsap.timeline({paused:true}).to("#frm",{opacity:1,scale:1,duration:.4,ease:"power2.out"},0);
 frs.forEach((f,i)=>{const k=+f.dataset.to,at=.15+i*.13;
  heroTl.to(f,{left:"13%",top:(34+k*11.6)+"%",width:"83%",height:"10.6%",rotation:0,duration:.6,ease:"power2.inOut"},at)
-  .to(f.querySelector(".ms"),{opacity:0,duration:.15},at+.05)
-  .to(f.querySelector(".rw"),{opacity:1,duration:.2},at+.42)});
+  .fromTo(f.querySelector(".ms"),{opacity:1},{opacity:0,duration:.28,immediateRender:false},at+.14)
+  .fromTo(f.querySelector(".rw"),{opacity:0},{opacity:1,duration:.2,immediateRender:false},at+.46)});
 let counted=false;
 const countUp=()=>{if(counted)return;counted=true;$$(".cu").forEach(e=>gsap.to({v:0},{v:+e.dataset.n,duration:.8,ease:"power2.out",onUpdate(){e.textContent=Math.round(this.targets()[0].v)}}))};
 const capa=$("#capa");let capS=0;
 const onHero=p=>{heroTl.progress(p);if(p>.85)countUp();const s=p>.6?1:0;
  if(s!==capS){capS=s;capa.innerHTML=s?"dopo: <b>un posto solo</b>":"prima: <b>5 posti diversi</b>";gsap.fromTo(capa,{y:8,opacity:0},{y:0,opacity:1,duration:.3})}};
 if(DESK&&!RM)ScrollTrigger.create({trigger:"#gpin",start:"top top",end:"+=150%",pin:true,scrub:.5,onUpdate:s=>onHero(s.progress)});
-else if(!RM)ScrollTrigger.create({trigger:"#sw",start:"top 82%",end:"center 48%",scrub:.5,onUpdate:s=>onHero(s.progress)});
+else if(!RM)ScrollTrigger.create({trigger:"#sw",start:"top 40%",end:"top 4%",scrub:.5,onUpdate:s=>onHero(s.progress)});
 else{onHero(1)}
 // cosa sostituisce: ogni riga si barra mentre scorri
 $$(".via li").forEach(li=>{const tl=gsap.timeline({scrollTrigger:{trigger:li,start:"top 78%",end:"top 45%",scrub:true}});

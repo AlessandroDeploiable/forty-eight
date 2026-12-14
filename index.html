@@ -83,7 +83,7 @@
 .rows p{max-width:260px;font-size:16px;text-align:right}
 .rows .ar{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;border:1.5px solid currentColor;font-size:26px;transition:transform .35s}
 .rows a:hover .ar{transform:rotate(-45deg)}
-@media(max-width:800px){.rows a{grid-template-columns:1fr 60px;padding:18px 6px}.rows a>.mono,.rows p{display:none}}
+@media(max-width:800px){.rows a{grid-template-columns:minmax(0,1fr) 60px;gap:12px;padding:18px 6px}.rows h3{font-size:clamp(38px,13vw,54px)}.rows a>.mono,.rows p{display:none}}
 
 /* S2 lavori che si impilano */
 .cases{display:grid;gap:30px}
@@ -121,6 +121,7 @@
 .stop.e{--tx:-100%;text-align:right}
 .big{position:absolute;right:0;top:0;font-size:clamp(56px,6.5vw,104px);line-height:.85}
 @media(max-width:800px){.stop{width:140px;font-size:14px}.stop b{font-size:19px}.big{display:none}}
+@media(max-width:350px){.stop{width:120px;font-size:13px}.stop b{font-size:17px}}
 
 /* chat */
 #domande{min-height:115svh;display:flex;align-items:center}
