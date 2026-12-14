@@ -61,7 +61,7 @@ if(k4){const steps=[...k4.querySelectorAll(".step")],q=steps.length-1,dots=docum
   try{if(!f.get("sito")){
     if(!SB.url)throw 0;
     const r=await fetch(SB.url+"/rest/v1/richieste",{method:"POST",headers:{apikey:SB.key,Authorization:"Bearer "+SB.key,"Content-Type":"application/json",Prefer:"return=minimal"},
-     body:JSON.stringify({nome,contatto,attivita:ans["attività"],serve:ans.serve,quando:ans.quando,pagina:location.pathname.split("/").pop()||"index.html"})});
+     body:JSON.stringify({nome,contatto,attivita:ans["attività"],serve:ans.serve,quando:ans.quando,pagina:location.pathname.split("/").pop().replace(/\.html$/,"")||"index"})});
     if(!r.ok)throw 0}
    document.getElementById("nm").textContent=nome.split(" ")[0];go(q)}
   catch(_){err.textContent="Non è partita. Riprova, o scrivici su WhatsApp."}
@@ -77,10 +77,10 @@ if(clk){let s=48*3600;setInterval(()=>{s=s>0?s-1:48*3600;clk.textContent=p2(Math
 lenis.on("scroll",({progress})=>R.style.setProperty("--sp",(progress||0).toFixed(4)));
 
 // passaggio tra le pagine: un telo arancione con il 48 e il nome della pagina
-{const NOMI={"index.html":"Home","":"Home","siti.html":"(01) Siti","marchi.html":"(02) Marchi","gestionali.html":"(03) Gestionali e app","privacy.html":"Privacy e cookie"};
+{const NOMI={"index":"Home","":"Home","siti":"(01) Siti","marchi":"(02) Marchi","gestionali":"(03) Gestionali e app","privacy":"Privacy e cookie"};
  const pt=document.createElement("div");pt.className="pt";pt.setAttribute("aria-hidden","true");
  pt.innerHTML=`<div class="in"><span class="k">${M}</span><span class="mono"></span></div>`;document.body.appendChild(pt);
- const lab=pt.querySelector(".mono"),file=u=>u.pathname.split("/").pop();
+ const lab=pt.querySelector(".mono"),file=u=>u.pathname.split("/").pop().replace(/\.html$/,"");
  if(R.classList.contains("pt-in")){lab.textContent=sessionStorage.ptl||"";gsap.set(pt,{clipPath:"inset(0 0 0% 0)"});R.classList.remove("pt-in");
   gsap.to(pt,{clipPath:"inset(0 0 100% 0)",duration:.8,delay:.15,ease:"power4.inOut"})}
  delete sessionStorage.pt;
